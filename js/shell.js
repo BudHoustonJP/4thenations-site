@@ -9,10 +9,10 @@
      Right before </body>:    <script src="js/shell.js" data-part="footer"></script>
    ========================================================================== */
 (function () {
-  /* GIVE: change false to true when the giving page (give.html) is live.
-     That shows the Give button in the header, the mobile menu, and the
-     partner band on the homepage. */
-  var GIVE_LIVE = false;
+  /* GIVE: true shows the Give button in the header, the mobile menu, the footer,
+     and the partner band on the homepage. They all point to give.html.
+     Giving is for Bud's ministry with Joshua Project, not for this site. */
+  var GIVE_LIVE = true;
 
   var SUBSCRIBE = 'https://clarity4thenations.substack.com/subscribe';
   var ARTICLES = 'articles.html';
@@ -20,9 +20,7 @@
   var TOOLS = [
     ['brutal-facts-calculator-cities.html', 'City Brutal Facts', 'How many people in a city likely have no relationship with Jesus.'],
     ['brutal-facts-calculator-segments.html', 'People Segment Brutal Facts', 'Size the lostness of a people segment and what it would take to reach it.'],
-    ['where-is-the-work.html', 'Where Is the Work?', 'Find the phase of the work among one people and the part you play.'],
-    ['access-finder.html', 'Access Finder', 'See where a passport opens short-term entry, and the Frontier peoples there.'],
-    ['digital-readiness.html', 'Digital Readiness', 'How a country connects and reads, and what that means for media and oral strategy.']
+    ['where-is-the-work.html', 'Where Is the Work?', 'Find the phase of the work among one people and the part you play.']
   ];
   var brand = '<span class="cn-dot" aria-hidden="true"></span><span class="cn-name">Clarity <span>for the</span> Nations</span>';
 
@@ -77,6 +75,7 @@
         '<div><div class="cn-foot-h">More</div><div class="cn-foot-list">' +
           '<a href="work-with-me.html">Work with Me</a>' +
           '<a href="about.html">About</a>' +
+          '<a href="give.html" data-give>Give</a>' +
           '<a href="https://clarity4thenations.substack.com">Articles on Substack</a>' +
           '<a href="https://joshuaproject.net">Explore missions data</a>' +
         '</div></div>' +
