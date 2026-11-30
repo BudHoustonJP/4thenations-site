@@ -190,6 +190,12 @@ button.btn { cursor: pointer; }
 .embed-ph { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 24px; max-width: 30em; }
 .embed-ph strong { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase; }
 .embed-ph span { color: var(--muted); font-size: 15px; }
+/* ---------- Give page ---------- */
+.give-hero .lede { max-width: 27em; }
+.offer li a { color: var(--paper); }
+.offer li a:hover { color: var(--lamp); }
+.give-cta { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.give-note { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 /* ---------- Articles page ---------- */
 .mostread { border: 1px solid var(--line); background: var(--panel); padding: 26px 28px; margin-bottom: 34px; }
 .mr-list { list-style: none; counter-reset: mr; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
