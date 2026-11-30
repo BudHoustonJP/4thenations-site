@@ -9,8 +9,8 @@
      Right before </body>:    <script src="js/shell.js" data-part="footer"></script>
    ========================================================================== */
 (function () {
-  /* GIVE: true shows the Give button in the header, the mobile menu, the footer,
-     and the partner band on the homepage. They all point to give.html.
+  /* GIVE: true shows the Give link in the footer. It points to give.html.
+     Give is kept out of the header and the phone menu on purpose.
      Giving is for Bud's ministry with Joshua Project, not for this site. */
   var GIVE_LIVE = true;
 
@@ -44,7 +44,6 @@
         '</div>' +
         '<div class="cn-cta">' +
           '<a class="cn-btn cn-btn-solid" href="' + SUBSCRIBE + '">Subscribe</a>' +
-          '<a class="cn-btn cn-btn-line" href="give.html" data-give>Give</a>' +
         '</div>' +
         '<details class="cn-mobile"><summary>Menu</summary><div class="cn-panel">' +
           '<a href="' + ARTICLES + '">Articles</a>' +
@@ -54,7 +53,6 @@
           '<a href="pray.html">Pray</a>' +
           '<a href="work-with-me.html">Work with Me</a>' +
           '<a href="about.html">About</a>' +
-          '<a class="cn-give" href="give.html" data-give>Give</a>' +
         '</div></details>' +
       '</div>' +
     '</div>';
