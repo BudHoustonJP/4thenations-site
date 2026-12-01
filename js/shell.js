@@ -78,7 +78,7 @@
           '<a href="https://joshuaproject.net">Explore missions data</a>' +
         '</div></div>' +
       '</div>' +
-      '<div class="cn-wrap cn-foot-base">Clarity for the Nations</div>' +
+      '<div class="cn-wrap cn-foot-base">Clarity for the Nations <span aria-hidden="true">&middot;</span> <a href="privacy.html">Privacy policy</a></div>' +
     '</div>';
 
   /* Browser tab icon. favicon.ico at the site root also covers any page
