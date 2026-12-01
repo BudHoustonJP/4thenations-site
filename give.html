@@ -34,7 +34,7 @@
     <div class="give-main">
       <p class="eyebrow"><b>Give to the ministry</b> &middot; Joshua Project&rsquo;s giving page for Bud Houston</p>
       <div class="give-form">
-        <iframe id="giveFrame" src="give-form.html" title="Giving form for Bud Houston&rsquo;s ministry with Joshua Project"></iframe>
+        <iframe id="giveFrame" src="/give-form.html" title="Giving form for Bud Houston&rsquo;s ministry with Joshua Project"></iframe>
       </div>
       <p class="give-note">Form not showing? <a href="https://give.joshuaproject.net/donate/houston" target="_blank" rel="noopener">Give on Joshua Project&rsquo;s site &rarr;</a></p>
     </div>
@@ -66,6 +66,7 @@
       var d = f.contentDocument; if (!d || !d.body) return;
       var h = Math.max(160, Math.ceil(d.body.offsetHeight));   /* the form's own height, so the frame can shrink as well as grow */
       f.style.height = h + 'px';
+      d.documentElement.style.overflow = 'hidden';               /* the page scrolls, not the frame */
     } catch (e) { /* frame not readable: it keeps its starting height and scrolls inside */ }
   }
   function watch() {
