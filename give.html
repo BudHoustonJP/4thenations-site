@@ -17,48 +17,71 @@
 <main id="main">
 
 <!-- ============================== GIVE ============================== -->
-<!-- Giving goes to Bud's ministry with Joshua Project, on Joshua Project's giving site.
-     To switch to an embedded form later, replace the button in this section with the embed code. -->
+<!-- Giving goes to Bud's ministry with Joshua Project. The form lives in give-form.html
+     (Joshua Project's giving page for Bud Houston, Project 889) and is shown here in a frame
+     so its styles and this site's styles cannot interfere with each other. -->
 <section class="page-hero give-hero">
   <div class="wrap">
     <p class="eyebrow"><b>Give</b> &middot; Bud Houston&rsquo;s ministry with Joshua Project</p>
     <h1>Partner in the work</h1>
     <p class="lede">Your gift supports my ministry with Joshua Project. It does not go to 4thenations.com. To support the writing here, subscribe on Substack.</p>
-    <div class="give-cta">
-      <a class="btn btn-solid btn-lg" href="https://give.joshuaproject.net/donate/houston" target="_blank" rel="noopener">Give through Joshua Project &rarr;</a>
-      <p class="give-note">Opens Joshua Project&rsquo;s giving page for Bud Houston.</p>
-    </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap offers">
-    <article class="offer">
-      <p class="eyebrow"><b>Give to the ministry</b></p>
-      <h2>My ministry with Joshua Project</h2>
-      <p>I serve as Director of People Group Data at Joshua Project.</p>
-      <ul>
-        <li>Highlighting the peoples and places with the least access to the gospel</li>
-        <li>Working with global networks on people group data</li>
-        <li>Helping the church prioritize its Great Commission efforts</li>
-      </ul>
-      <a class="btn btn-line" href="https://give.joshuaproject.net/donate/houston" target="_blank" rel="noopener">Give through Joshua Project &rarr;</a>
-    </article>
-    <article class="offer">
-      <p class="eyebrow"><b>Support the writing</b></p>
-      <h2>Subscribe on Substack</h2>
-      <p>4thenations.com does not receive gifts. To support the writing here, subscribe to Clarity for the Nations on Substack.</p>
-      <ul>
-        <li>A paid subscription supports the writing directly</li>
-        <li>It is separate from giving to my ministry with Joshua Project</li>
-        <li>Coaching and training are separate too. See <a href="work-with-me.html">Work with Me</a></li>
-      </ul>
-      <a class="btn btn-line" href="https://clarity4thenations.substack.com/subscribe">Subscribe on Substack &rarr;</a>
-    </article>
+  <div class="wrap give-grid">
+
+    <div class="give-main">
+      <p class="eyebrow"><b>Give to the ministry</b> &middot; Joshua Project&rsquo;s giving page for Bud Houston</p>
+      <div class="give-form">
+        <iframe id="giveFrame" src="give-form.html" title="Giving form for Bud Houston&rsquo;s ministry with Joshua Project"></iframe>
+      </div>
+      <p class="give-note">Form not showing? <a href="https://give.joshuaproject.net/donate/houston" target="_blank" rel="noopener">Give on Joshua Project&rsquo;s site &rarr;</a></p>
+    </div>
+
+    <div class="give-side">
+      <article class="offer">
+        <p class="eyebrow"><b>Support the writing</b></p>
+        <h2>Subscribe on Substack</h2>
+        <p>4thenations.com does not receive gifts. To support the writing here, subscribe to Clarity for the Nations on Substack.</p>
+        <ul>
+          <li>A paid subscription supports the writing directly</li>
+          <li>It is separate from giving to my ministry with Joshua Project</li>
+          <li>Coaching and training are separate too. See <a href="work-with-me.html">Work with Me</a></li>
+        </ul>
+        <a class="btn btn-line" href="https://clarity4thenations.substack.com/subscribe">Subscribe on Substack &rarr;</a>
+      </article>
+    </div>
+
   </div>
 </section>
 
 </main>
+<script>
+/* Keeps the giving form's frame as tall as the form inside it, so the page scrolls as one. */
+(function () {
+  var f = document.getElementById('giveFrame'); if (!f) return;
+  function fit() {
+    try {
+      var d = f.contentDocument; if (!d || !d.body) return;
+      var h = Math.max(160, Math.ceil(d.body.offsetHeight));   /* the form's own height, so the frame can shrink as well as grow */
+      f.style.height = h + 'px';
+    } catch (e) { /* frame not readable: it keeps its starting height and scrolls inside */ }
+  }
+  function watch() {
+    fit();
+    try {
+      var d = f.contentDocument;
+      if (window.ResizeObserver && d && d.body) { var ro = new ResizeObserver(fit); ro.observe(d.body); ro.observe(d.documentElement); }
+      if (window.MutationObserver && d && d.body) new MutationObserver(fit).observe(d.body, { childList: true, subtree: true, attributes: true });
+    } catch (e) {}
+    var n = 0, t = setInterval(function () { fit(); if (++n > 40) clearInterval(t); }, 500);   /* the form loads in stages */
+  }
+  f.addEventListener('load', watch);
+  if (f.contentDocument && f.contentDocument.readyState === 'complete') watch();
+  window.addEventListener('resize', fit);
+})();
+</script>
 
 <script src="js/shell.js" data-part="footer"></script>
 </body>

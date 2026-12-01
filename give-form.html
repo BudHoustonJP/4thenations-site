@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giving form: Bud Houston&rsquo;s ministry with Joshua Project</title>
+<meta name="robots" content="noindex">
+<!-- This page holds only Joshua Project's Virtuous giving page for Bud Houston ("Houstons on Mission",
+     Project 889). It is the same form that runs at give.joshuaproject.net/donate/houston.
+     give.html shows it in a frame. To change the form, change the data-rd value below. -->
+<style>
+  html, body { margin: 0; background: #FFFFFF; color: #1C1917; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { padding: 0; }
+  .fallback { font-size: 15px; line-height: 1.5; margin: 0; padding: 22px; }
+  .fallback a { color: #1F3864; font-weight: 600; }
+</style>
+</head>
+<body>
+<script src="https://cdn.virtuousraise.org/embed/embed.js"
+ data-rd="6b055570-5756-4e5e-9648-e23a672907a4"
+ data-organizationId="42056"
+ data-type="form"></script>
+<p class="fallback" id="fallback" hidden>The giving form did not load. You can <a href="https://give.joshuaproject.net/donate/houston" target="_top">give on Joshua Project&rsquo;s site</a> instead.</p>
+<script>
+/* If the form has not appeared after a few seconds (blocked script, no connection), show a plain link instead of a blank box. */
+setTimeout(function () {
+  var box = document.querySelector('[id^="rd_"]');
+  if (!box || box.getBoundingClientRect().height < 40) document.getElementById('fallback').hidden = false;
+}, 9000);
+</script>
+<noscript><p class="fallback">The giving form needs JavaScript. You can also <a href="https://give.joshuaproject.net/donate/houston" target="_top">give on Joshua Project&rsquo;s site</a>.</p></noscript>
+</body>
+</html>
