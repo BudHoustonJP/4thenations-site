@@ -67,6 +67,8 @@ html.give-live .cn-shell .cn-foot-list [data-give] { display: block; }
 .cn-shell .cn-foot-list a:hover { color: var(--cn-lamp); }
 .cn-shell .cn-foot-by { color: var(--cn-muted); font-size: 15px; margin: 14px 0 0; max-width: 24em; }
 .cn-shell .cn-foot-base { border-top: 1px solid var(--cn-line); padding-top: 18px; padding-bottom: 26px; font: 400 11.5px/1.55 var(--cn-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cn-muted); }
+.cn-shell .cn-foot-base a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.cn-shell .cn-foot-base a:hover { color: var(--cn-lamp); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
