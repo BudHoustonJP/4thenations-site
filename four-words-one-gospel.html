@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Words, One Gospel | Clarity for the Nations</title>
+<meta name="description" content="Under pressure, people use what they can recall. Four words per faith, one sentence, and three moves for every objection. An interactive piece from Clarity for the Nations by Bud Houston.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shell.css">
+<script>document.documentElement.className += ' js';</script>
+<style>
+:root{
+--ink:#0A1018;--panel:#101924;--line:#22303F;--land:#2F4358;--paper:#EEE9DD;--muted:#94A1AF;--lamp:#F5B83D;
+--steel:#7FA7C9;--pale:#B7C9D9;--slate:#6F8193;
+--display:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;
+--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:17px;line-height:1.6}
+svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.narrow{max-width:960px}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--lamp);box-shadow:0 0 12px rgba(245,184,61,.55);z-index:60}
+
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.eyebrow b{color:var(--lamp);font-weight:500}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:.005em;text-wrap:balance}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-art{position:absolute;inset:0;pointer-events:none;max-width:1440px;margin:0 auto}
+.hero-art svg{position:absolute;right:0;top:40%;transform:translateY(-50%);width:54%;height:auto}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(10,16,24,.93) 36%,rgba(10,16,24,0) 64%)}
+.hero-inner{position:relative;z-index:2;padding:60px 28px 0}
+.hero h1{font-size:clamp(54px,7.8vw,108px);max-width:7.4em;margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--lamp)}
+.hero .lede{font-size:19px;max-width:31em;margin:24px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:44px 0 0;border:1px solid var(--line);background:rgba(16,25,36,.88)}
+.stat{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat .num{font-family:var(--display);font-weight:800;font-size:76px;line-height:.8;color:var(--lamp);font-variant-numeric:tabular-nums}
+.stat .lab{font-size:15.5px;line-height:1.4}
+.map-note{position:relative;z-index:2;margin:18px 0 0;padding-bottom:30px;text-align:right;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+
+/* intro copy */
+.copy{padding:72px 0 0}
+.copy p{font-size:19px;line-height:1.65;max-width:34em;margin:0}
+.copy p+p{margin-top:18px}
+.copy p.dim{color:var(--muted)}
+.objs{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:8px}
+.objs li{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(30px,4vw,48px);line-height:.95}
+.objs li:nth-child(even){color:var(--muted)}
+
+/* modules */
+.mod{padding:96px 0 0}
+.mod-head{display:grid;gap:14px;margin-bottom:28px;max-width:46em}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.kicker b{color:var(--lamp);font-weight:500}
+.mod h2{font-size:clamp(42px,5.4vw,70px)}
+.mod .intro{color:var(--muted);font-size:17.5px;margin:0;max-width:40em}
+.viz{position:relative;border:1px solid var(--line);background:var(--panel);padding:28px}
+.viz::before{content:"";position:absolute;left:-1px;top:-1px;width:64px;height:3px;background:var(--lamp)}
+.viz+.viz{margin-top:20px}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.seg button{font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--paper);background:none;border:1.5px solid var(--line);border-radius:2px;padding:11px 14px;cursor:pointer;transition:border-color .15s,color .15s,background-color .15s}
+.seg button:hover{border-color:var(--lamp)}
+.seg button.on{background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:500 13px/1.55 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:11px 18px;border:1.5px solid var(--lamp);border-radius:2px;background:none;color:var(--lamp);cursor:pointer;transition:background-color .15s,color .15s}
+.btn:hover{background:var(--lamp);color:var(--ink)}
+.btn.solid{background:var(--lamp);color:var(--ink)}
+.btn.solid:hover{background:var(--paper);border-color:var(--paper)}
+.btn.lg{padding:15px 24px;font-size:14px}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn[disabled]:hover{background:none;color:var(--lamp)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.readout{margin-top:22px;padding:14px 18px;border-left:3px solid var(--lamp);background:var(--ink);font-size:16.5px;line-height:1.55;min-height:3.6em}
+.readout b{color:var(--lamp);font-weight:600}
+.readout a{color:var(--lamp)}
+.caption{margin:14px 0 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;line-height:1.55;color:var(--muted)}
+.tag{display:inline-block;font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border:1px dashed var(--muted);color:var(--muted)}
+.tag.hot{border:1px solid var(--lamp);color:var(--lamp)}
+.vrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:20px}
+.figs{display:flex;flex-wrap:wrap;gap:0;margin-top:20px;border:1px solid var(--line)}
+.figs div{flex:1 1 160px;padding:14px 18px;font-size:14px;color:var(--muted)}
+.figs div+div{border-left:1px solid var(--line)}
+.figs b{display:block;font-family:var(--display);font-weight:800;font-size:44px;line-height:.9;color:var(--paper);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.figs b.hot{color:var(--lamp)}
+
+/* svg text */
+.t-axis{font-family:var(--mono);font-size:12px;fill:#94A1AF;letter-spacing:.04em}
+.t-lab{font-family:var(--mono);font-size:14px;font-weight:500;fill:#EEE9DD}
+.t-lab.hot{fill:#F5B83D}
+.t-sub{font-family:var(--mono);font-size:12px;fill:#94A1AF}
+.t-big{font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:.02em}
+.t-huge{font-family:var(--display);font-size:44px;font-weight:800;letter-spacing:.02em}
+.hit{cursor:pointer;outline:none}
+.hit:focus-visible rect,.hit:focus-visible circle{stroke:#F5B83D;stroke-width:3}
+
+/* module 1: sentence */
+.sentence{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(26px,3.2vw,40px);line-height:1.02;margin:22px 0 0;color:var(--muted);max-width:22em}
+.sentence b{color:var(--lamp);font-weight:800}
+
+/* module 2: stepper */
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.steps button{min-width:50px;height:50px;padding:0 12px;font:800 28px/1 var(--display);text-transform:uppercase;color:var(--paper);background:none;border:1.5px solid var(--line);border-radius:2px;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.steps button.word{font:500 12px/1 var(--mono);letter-spacing:.08em}
+.steps button.seen{border-color:#3B5673}
+.steps button:hover{border-color:var(--lamp)}
+.steps button.on{background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
+.step-panel{border:1px solid var(--line);background:var(--ink);padding:24px 24px 22px;min-height:300px}
+.step-panel h3{font-size:clamp(34px,4.2vw,52px);margin-top:10px}
+.st-do{margin:14px 0 0;max-width:44em}
+.ask{margin-top:18px;border-left:3px solid var(--lamp);padding:12px 16px;background:var(--panel)}
+.ask span{display:block;font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lamp);margin-bottom:8px}
+.ask p{margin:0;font-size:18px;line-height:1.5}
+.st-read{margin:14px 0 0;font-family:var(--mono);font-size:12.5px;line-height:1.5;color:var(--muted)}
+.st-read a{color:var(--lamp)}
+
+/* module 3: range */
+.range{margin-top:16px}
+.range label{display:flex;justify-content:space-between;gap:12px;font:500 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.range label b{color:var(--lamp);font-weight:500}
+input[type=range]{width:100%;accent-color:#F5B83D;height:30px;cursor:pointer;margin:0}
+
+/* module 5: faiths */
+.faiths{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.faith{text-align:left;background:var(--ink);border:1.5px solid var(--line);color:var(--paper);padding:14px 14px 12px;cursor:pointer;border-radius:2px;font:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:100px;transition:border-color .15s,background-color .15s}
+.faith:hover{border-color:var(--muted)}
+.faith b{font-family:var(--display);font-weight:800;font-size:27px;line-height:.95;text-transform:uppercase}
+.faith span{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.faith.near{border-color:var(--steel)}
+.faith.near span{color:var(--steel)}
+.faith.prep{border-color:var(--lamp);background:rgba(245,184,61,.08)}
+.faith.prep span{color:var(--lamp)}
+.pages{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none}
+.pages li{flex:1 1 120px;border:1px solid var(--line);background:var(--ink);padding:12px;font:500 11.5px/1.35 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);min-height:92px}
+.pages li b{display:block;font-family:var(--display);font-weight:800;font-size:32px;line-height:.9;color:var(--paper);margin-bottom:8px}
+.pages li.obj b{color:var(--lamp)}
+
+/* accordion */
+.audit{border:1px solid var(--line);background:var(--panel)}
+.qcard+.qcard{border-top:1px solid var(--line)}
+.qcard .head{width:100%;display:flex;align-items:center;gap:16px;text-align:left;background:none;border:0;color:var(--paper);font:inherit;padding:20px 24px;cursor:pointer}
+.qcard .qn{flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--lamp);color:var(--lamp);font:500 13px/1 var(--mono);border-radius:2px;transition:background-color .2s,color .2s}
+.qcard.reviewed .qn{background:var(--lamp);color:var(--ink)}
+.qcard .qt{flex:1;font-family:var(--display);font-weight:800;font-size:30px;line-height:1;text-transform:uppercase}
+.qcard .chev{font:500 22px/1 var(--mono);color:var(--lamp);transition:transform .25s}
+.qcard.open .chev{transform:rotate(45deg)}
+.qcard .body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.qcard.open .body{max-height:560px}
+.qcard .body-in{padding:0 24px 22px 76px;color:var(--muted)}
+.qcard .body-in p{margin:0 0 10px}
+.qcard .body-in p.q{color:var(--paper);font-size:18px;line-height:1.5}
+.qcard .body-in a{color:var(--lamp)}
+.meter{height:6px;background:var(--line);margin-top:20px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--lamp);transition:width .5s ease}
+.meter-lab{font:500 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.method{margin-top:28px;padding-top:18px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--muted);max-width:52em}
+.method b{color:var(--paper);font-weight:600}
+
+/* quote + closing */
+.quoteband{margin-top:104px;background:var(--lamp);color:var(--ink);padding:72px 0}
+.quoteband .q{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(38px,4.8vw,64px);line-height:.95;max-width:17em;margin:0;text-wrap:balance}
+.quoteband .q+.q{margin-top:34px;padding-top:34px;border-top:1px solid rgba(10,16,24,.25)}
+.quoteband .qsrc{display:block;margin-top:12px;font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#3A2C0C}
+.closing{padding:96px 0 0}
+.closing-box{border:1px solid var(--line);background:var(--panel);padding:48px 40px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.closing-box h2{font-size:clamp(44px,6vw,86px);max-width:12em}
+.afoot{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;font:500 12.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.afoot a{color:var(--muted);text-decoration:none;border-bottom:1.5px solid transparent}
+.afoot a:hover{color:var(--lamp);border-bottom-color:var(--lamp)}
+
+@media (max-width:900px){
+.stats{grid-template-columns:1fr}
+.stat+.stat{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:680px){
+body{font-size:16px}
+.wrap{padding:0 18px}
+.hero{display:flex;flex-direction:column}
+.hero-inner{padding:44px 18px 0;order:1}
+.hero-art{position:relative;order:2;inset:auto;margin-top:18px}
+.hero-art svg{position:relative;top:auto;transform:none;width:100%}
+.hero-art::after{display:none}
+.map-note{order:3;text-align:left;padding:10px 18px 26px;margin:0}
+.stat .num{font-size:64px}
+.copy{padding-top:52px}
+.copy p{font-size:17.5px}
+.mod{padding-top:72px}
+.viz{padding:20px 16px}
+.step-panel{padding:20px 16px}
+.steps button{min-width:44px;height:44px;font-size:24px}
+.figs div+div{border-left:0;border-top:1px solid var(--line)}
+.qcard .head{padding:18px 16px;gap:12px}
+.qcard .qt{font-size:24px}
+.qcard .body-in{padding:0 16px 20px}
+.closing-box{padding:30px 22px}
+.quoteband{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<script src="js/shell.js" data-part="header"></script>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-art" aria-hidden="true"><svg id="heroArt" viewBox="0 0 700 440" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="wrap hero-inner">
+<p class="eyebrow">Clarity for the Nations &middot; <b>Bible &amp; Strategy</b></p>
+<h1>Carry four words, <em>not a library.</em></h1>
+<p class="lede">Under pressure, people use what they can recall. So each faith gets four words, held together by one sentence, and every objection runs through the same three moves.</p>
+<div class="stats">
+<div class="stat"><span class="num" data-target="4">0</span><span class="lab">words per faith, held together by one sentence</span></div>
+<div class="stat"><span class="num" data-target="7">0</span><span class="lab">faith backgrounds in the booklet, four objections each</span></div>
+<div class="stat"><span class="num" data-target="40">0</span><span class="lab">pages, ready to print, free for subscribers</span></div>
+</div>
+</div>
+<p class="map-note wrap">A shelf of answers you cannot reach in the moment, and four words you can. Illustrative.</p>
+</section>
+
+<section class="copy">
+<div class="wrap">
+<ul class="objs reveal" aria-label="Four common objections">
+<li>&ldquo;The Bible has been changed.&rdquo;</li>
+<li>&ldquo;Jesus was only a prophet.&rdquo;</li>
+<li>&ldquo;All paths lead to God.&rdquo;</li>
+<li>&ldquo;God is one, not three.&rdquo;</li>
+</ul>
+<p class="reveal">If you have shared the gospel with someone from another faith, you have probably heard one of these. Many conversations stall right there. You know an answer exists, you cannot find it in the moment, and the objection goes home untested.</p>
+<p class="reveal">Four Words, One Gospel was built for that moment. It gives a believer a next question, a passage to read together, and a path back to Jesus.</p>
+<p class="reveal dim">Scroll through, and work the controls.</p>
+</div>
+</section>
+
+<!-- MODULE 1: RECALL -->
+<section class="mod" id="m1">
+<div class="wrap narrow">
+<div class="mod-head">
+<p class="kicker reveal"><b>01</b> / Objection training has a recall problem</p>
+<h2 class="reveal">The library stays on the shelf</h2>
+<p class="intro reveal">Most objection training is built like a reference library. Turn up the pressure and watch what you can still reach.</p>
+</div>
+<div class="viz reveal">
+<div class="seg" id="recSeg" role="group" aria-label="Where the conversation happens">
+<button type="button" class="on" data-v="desk" aria-pressed="true">At your desk</button>
+<button type="button" data-v="tea" aria-pressed="false">Over tea</button>
+<button type="button" data-v="obj" aria-pressed="false">Mid-objection</button>
+</div>
+<svg id="recSvg" viewBox="0 0 640 300" width="100%" role="img" aria-label="A shelf of reference answers fades as pressure rises, while four words stay lit: Light, Masih, Cross, One"></svg>
+<div class="figs">
+<div><b id="recLib">Every page</b>within reach from the reference library</div>
+<div><b class="hot">4 words</b>within reach from one sentence</div>
+</div>
+<div class="readout" id="recDesc"><b>At a desk, a reference library works.</b> It answers every question thoroughly, and you have time to find the right page.</div>
+<p class="sentence reveal">The <b>Light</b> of God&rsquo;s Word shows the <b>Masih</b> died on the <b>Cross</b> to bring us to the <b>One</b> true God.</p>
+<p class="caption">Conceptual: the argument, not measured data. The sentence is the Muslim section of the booklet. Each capitalized word is an acrostic that answers one common objection.</p>
+</div>
+</div>
+</section>
+
+<!-- MODULE 2: LIGHT STEPPER -->
+<section class="mod" id="m2">
+<div class="wrap narrow">
+<div class="mod-head">
+<p class="kicker reveal"><b>02</b> / One objection, start to finish</p>
+<h2 class="reveal">Three moves, five letters</h2>
+<p class="intro reveal">&ldquo;The Bible is corrupt&rdquo; often comes up early, so it leads the Muslim tool. Walk it through, one step at a time. Tap a letter or use Next.</p>
+</div>
+<div class="viz reveal">
+<div class="steps" id="stChips" role="group" aria-label="Steps"></div>
+<div class="step-panel" aria-live="polite">
+<p class="eyebrow" id="stMove">&nbsp;</p>
+<h3 id="stTitle">&nbsp;</h3>
+<p class="st-do" id="stDo"></p>
+<div class="ask"><span id="stAskLab">Ask</span><p id="stAsk"></p></div>
+<p class="st-read" id="stRead"></p>
+</div>
+<div class="controls">
+<button type="button" class="btn" id="stPrev">&larr; Back</button>
+<button type="button" class="btn solid" id="stNext">Next &rarr;</button>
+</div>
+<div class="meter" aria-hidden="true"><i id="stFill"></i></div>
+<p class="meter-lab" id="stLab">1 of 8 steps seen</p>
+<p class="caption">Use the letters the conversation needs and save the rest for another day. Burden-first questions are adapted from Greg Koukl, Tactics.</p>
+</div>
+</div>
+</section>
+
+<!-- MODULE 3: TIMELINE -->
+<section class="mod" id="m3">
+<div class="wrap narrow">
+<div class="mod-head">
+<p class="kicker reveal"><b>03</b> / The G in LIGHT</p>
+<h2 class="reveal">Before or after Muhammad?</h2>
+<p class="intro reveal">Ask when the Injil was changed, then drag the marker to the answer. Either side of the line runs into a problem.</p>
+</div>
+<div class="viz reveal">
+<svg id="tlSvg" viewBox="0 0 640 230" width="100%" role="img" aria-label="Timeline from 200 BC to AD 800 marking the Great Isaiah Scroll about 125 BC, Codex Sinaiticus about AD 350, and Muhammad in the early 7th century"></svg>
+<div class="range">
+<label for="tlRange"><span>When was it changed?</span><b id="tlYear">AD 200</b></label>
+<input type="range" id="tlRange" min="-200" max="800" step="10" value="200" aria-describedby="tlDesc">
+</div>
+<div class="vrow"><span class="tag" id="tlTag">Before Muhammad</span></div>
+<div class="readout" id="tlDesc"></div>
+<div class="figs">
+<div><b class="hot">5,800+</b>Greek New Testament manuscripts survive</div>
+<div><b>AD 350</b>about when Codex Sinaiticus was copied</div>
+<div><b>125 BC</b>about when the Great Isaiah Scroll was copied</div>
+</div>
+<p class="caption">Dates as stated in the article. Muhammad is placed at the start of the 7th century AD for scale. Read together: Surah 5:46-47.</p>
+</div>
+</div>
+</section>
+
+<!-- MODULE 4: GENERATIONS -->
+<section class="mod" id="m4">
+<div class="wrap narrow">
+<div class="mod-head">
+<p class="kicker reveal"><b>04</b> / 2 Timothy 2:2</p>
+<h2 class="reveal">A sentence can be handed on</h2>
+<p class="intro reveal">Paul&rsquo;s chain of four generations assumes the thing entrusted can be passed on. Pick what you hand over, then teach it forward one week at a time.</p>
+</div>
+<div class="viz reveal">
+<div class="seg" id="genSeg" role="group" aria-label="What is handed on">
+<button type="button" data-v="lib" aria-pressed="false">Hand on a library</button>
+<button type="button" class="on" data-v="sent" aria-pressed="true">Hand on one sentence</button>
+</div>
+<svg id="genSvg" viewBox="0 0 640 380" width="100%" role="img" aria-label="Four generations from 2 Timothy 2:2: Paul, Timothy, faithful men, and others also"></svg>
+<div class="controls">
+<button type="button" class="btn solid" id="genNext">Teach it next week &rarr;</button>
+<button type="button" class="btn" id="genReset">Reset</button>
+</div>
+<div class="figs">
+<div><b class="hot" id="genGen">1 of 4</b>generations reached</div>
+<div><b id="genPeople">1</b>people carrying it</div>
+</div>
+<div class="readout" id="genDesc"><b>Paul holds it.</b> 2 Timothy 2:2 assumes the thing entrusted can be passed on.</div>
+<p class="caption">Illustrative: two people per hand-off. The generations follow 2 Timothy 2:2.</p>
+</div>
+</div>
+</section>
+
+<!-- MODULE 5: SEVEN FAITHS -->
+<section class="mod" id="m5">
+<div class="wrap narrow">
+<div class="mod-head">
+<p class="kicker reveal"><b>05</b> / Far from the 10/40 Window, too</p>
+<h2 class="reveal">Seven faiths, one short drive</h2>
+<p class="intro reveal">Many Hindu, Sikh, and Buddhist families live within a short drive of established churches in Europe and North America. Tap each faith once if it lives near your church, twice if someone on your team is prepared for that conversation.</p>
+</div>
+<div class="viz reveal">
+<div class="faiths" id="faiths" role="group" aria-label="Seven faith backgrounds"></div>
+<div class="figs">
+<div><b id="fNear">0</b>live near your church</div>
+<div><b class="hot" id="fPrep">0</b>with someone prepared</div>
+<div><b id="fGap">0</b>conversations no one is ready for</div>
+</div>
+<div class="meter" aria-hidden="true"><i id="fFill"></i></div>
+<p class="meter-lab" id="fLab">Start by tapping a faith</p>
+<div class="readout" id="fDesc">158 million Muslims live outside the 10/40 Window, more than half of them in African countries with large national churches. <a href="the-158-million-muslims-the-1040.html">See where they live &rarr;</a></div>
+<p class="eyebrow" style="margin-top:28px"><b>Inside the booklet</b> &middot; each section runs five pages</p>
+<ul class="pages">
+<li><b>1</b>One-page overview</li>
+<li><b>2</b>Start here: a path into the conversation</li>
+<li><b>3</b>The heart of the gospel conversation</li>
+<li class="obj"><b>4</b>Objections</li>
+<li class="obj"><b>5</b>Objections</li>
+</ul>
+<div class="controls"><a class="btn" href="https://clarity4thenations.substack.com/p/four-words-one-gospel" target="_blank" rel="noopener">Get the free booklet on Substack &rarr;</a></div>
+<p class="caption">Your taps stay on this page and are not saved. Seven sections in 40 pages: Muslim, Hindu, Sikh, Buddhist, Jewish, Latter-day Saint, and Jehovah&rsquo;s Witness. The download is free for subscribers.</p>
+</div>
+</div>
+</section>
+
+<!-- MODULE 6: QUESTIONS -->
+<section class="mod" id="m6">
+<div class="wrap narrow">
+<div class="mod-head">
+<p class="kicker reveal"><b>06</b> / Questions for your team</p>
+<h2 class="reveal">What would they ask next?</h2>
+<p class="intro reveal">Three questions from the essay. Open each one; the bar fills as you go.</p>
+</div>
+<div class="audit reveal" id="audit">
+<div class="qcard"><button type="button" class="head" aria-expanded="false" aria-controls="qb1"><span class="qn">1</span><span class="qt">The next question</span><span class="chev" aria-hidden="true">+</span></button><div class="body" id="qb1"><div class="body-in"><p class="q">If someone in your church heard &ldquo;all paths lead to God&rdquo; from a coworker this week, what question would they ask next?</p><p>Start with the burden: &ldquo;What do you mean by that?&rdquo; and &ldquo;How did you come to that conclusion?&rdquo;</p></div></div></div>
+<div class="qcard"><button type="button" class="head" aria-expanded="false" aria-controls="qb2"><span class="qn">2</span><span class="qt">Who is prepared?</span><span class="chev" aria-hidden="true">+</span></button><div class="body" id="qb2"><div class="body-in"><p class="q">Which of these seven faith backgrounds live within a short drive of your church, and who on your team has prepared for those conversations?</p><p>Use the seven faiths above to count the gap before you plan the training.</p></div></div></div>
+<div class="qcard"><button type="button" class="head" aria-expanded="false" aria-controls="qb3"><span class="qn">3</span><span class="qt">Did it multiply?</span><span class="chev" aria-hidden="true">+</span></button><div class="body" id="qb3"><div class="body-in"><p class="q">Of the people you trained in evangelism last year, how many have since trained someone else, and with what tool?</p><p>A tool that cannot be recalled cannot be handed on. <a href="the-lost-art-of-imitation.html">The Lost Art of Imitation &rarr;</a></p></div></div></div>
+</div>
+<div class="meter" aria-hidden="true"><i id="auditFill"></i></div>
+<p class="meter-lab" id="auditLab">0 of 3 opened</p>
+<div class="method"><b>About this piece.</b> The figures (four words per faith, seven faith backgrounds, four objections each, five pages per section, 40 pages) and the manuscript dates come from the essay. The library and generation visuals are illustrations of the argument, not measurements. Scripture references follow the essay, which quotes the ESV.</div>
+</div>
+</section>
+
+<!-- QUOTES -->
+<section class="quoteband">
+<div class="wrap narrow">
+<p class="q reveal">&ldquo;Under pressure, people use what they can recall.&rdquo;</p>
+<p class="q reveal">&ldquo;Never tie help or money to faith.&rdquo;<span class="qsrc">Bud Houston, Clarity for the Nations</span></p>
+</div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+<div class="wrap narrow">
+<div class="closing-box reveal">
+<p class="eyebrow"><b>The takeaway</b></p>
+<h2>A sentence learned this week can be taught to someone else next week.</h2>
+<a class="btn solid lg" href="https://clarity4thenations.substack.com/p/four-words-one-gospel" target="_blank" rel="noopener">Read the full essay &rarr;</a>
+</div>
+<nav class="afoot" aria-label="More from Clarity for the Nations">
+<a href="articles.html">&larr; All articles</a>
+<a href="index.html">Home</a>
+<a href="three-doors-one-gospel.html">Three Doors, One Gospel</a>
+<a href="https://clarity4thenations.substack.com" target="_blank" rel="noopener">Clarity for the Nations on Substack</a>
+</nav>
+</div>
+</section>
+
+</main>
+
+<script src="js/shell.js" data-part="footer"></script>
+<script>
+var NS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, parent) { var e = document.createElementNS(NS, tag); if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function T(txt, attrs, parent) { var e = S('text', attrs, parent); e.textContent = txt; return e; }
+function tween(dur, fn, done) { var s = performance.now(); function f(n) { var k = Math.min((n - s) / dur, 1), e = 1 - Math.pow(1 - k, 3); fn(e); if (k < 1) requestAnimationFrame(f); else if (done) done(); } requestAnimationFrame(f); }
+function onView(node, cb, th) { if (!node) return; if (!('IntersectionObserver' in window)) { cb(); return; } var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cb(); o.unobserve(e.target); } }); }, { threshold: th || 0.3 }); o.observe(node); }
+function seg(el, cb) { var bs = [].slice.call(el.querySelectorAll('button')); bs.forEach(function (b) { b.addEventListener('click', function () { bs.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); cb(b.getAttribute('data-v')); }); }); }
+function rnd(n) { var s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); }
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var WORDS = ['LIGHT', 'MASIH', 'CROSS', 'ONE'];
+
+/* progress bar */
+(function () { var bar = document.getElementById('progress'); function f() { var h = document.documentElement, m = h.scrollHeight - h.clientHeight; bar.style.width = (m > 0 ? h.scrollTop / m * 100 : 0) + '%'; } document.addEventListener('scroll', f, { passive: true }); f(); })();
+
+/* reveal on scroll */
+(function () {
+var ns = document.querySelectorAll('.reveal');
+if (!('IntersectionObserver' in window)) { ns.forEach(function (n) { n.classList.add('in'); }); return; }
+var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }); }, { threshold: 0.15 });
+ns.forEach(function (n) { o.observe(n); });
+})();
+
+/* count-up stats */
+(function () {
+function run() { document.querySelectorAll('.stat .num').forEach(function (n) { var t = parseFloat(n.dataset.target), d = parseInt(n.dataset.dec || '0', 10), s = n.dataset.suffix || ''; tween(1500, function (e) { n.textContent = (e * t).toFixed(d) + s; }, function () { n.textContent = t.toFixed(d) + s; }); }); }
+if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+})();
+
+/* hero: a faint shelf of answers, four lit words */
+(function () {
+var svg = document.getElementById('heroArt'); if (!svg) return;
+for (var r = 0; r < 4; r++) {
+var base = 96 + r * 92;
+S('line', { x1: 130, y1: base, x2: 690, y2: base, stroke: '#22303F', 'stroke-width': 2 }, svg);
+for (var c = 0; c < 26; c++) { var h = 40 + Math.round(rnd(r * 26 + c + 3) * 34); S('rect', { x: 134 + c * 21.4, y: base - h, width: 16, height: h, fill: '#17222E', stroke: '#22303F', 'stroke-width': 1 }, svg); }
+}
+WORDS.forEach(function (w, i) {
+var x = 300 + (i % 2) * 150, y = 40 + i * 92, g = S('g', {}, svg);
+S('rect', { x: x - 14, y: y - 8, width: 216, height: 66, fill: '#F5B83D', opacity: 0.12 }, g);
+S('rect', { x: x, y: y, width: 188, height: 50, fill: '#0A1018', stroke: '#F5B83D', 'stroke-width': 2 }, g);
+T(w, { x: x + 94, y: y + 38, 'text-anchor': 'middle', 'class': 't-huge', fill: '#F5B83D' }, g);
+if (!still) S('animate', { attributeName: 'opacity', values: '1;.7;1', dur: (3 + i * 0.7).toFixed(1) + 's', repeatCount: 'indefinite' }, g);
+});
+})();
+
+/* MODULE 1: recall under pressure */
+(function () {
+var svg = document.getElementById('recSvg'); if (!svg) return;
+T('REFERENCE LIBRARY', { x: 20, y: 22, 'class': 't-axis' }, svg);
+T('ONE SENTENCE', { x: 372, y: 22, 'class': 't-axis', fill: '#F5B83D' }, svg);
+S('line', { x1: 344, y1: 36, x2: 344, y2: 290, stroke: '#22303F', 'stroke-dasharray': '4 6' }, svg);
+var spines = [];
+for (var r = 0; r < 3; r++) {
+var base = 110 + r * 84;
+S('line', { x1: 16, y1: base, x2: 320, y2: base, stroke: '#2F4358', 'stroke-width': 2 }, svg);
+for (var c = 0; c < 12; c++) {
+var h = 34 + Math.round(rnd(r * 12 + c + 1) * 18), x = 22 + c * 24.6;
+var e = S('rect', { x: x.toFixed(1), y: base - h, width: 18, height: h, fill: '#3B5673', stroke: '#4E6A88', 'stroke-width': 1 }, svg);
+e.style.transition = 'opacity .55s ease ' + (rnd(r * 12 + c + 7) * 0.35).toFixed(2) + 's';
+spines.push({ e: e, k: rnd(r * 12 + c + 40) });
+}
+}
+var tiles = WORDS.map(function (w, i) {
+var g = S('g', {}, svg), y = 44 + i * 62;
+var bg = S('rect', { x: 372, y: y, width: 248, height: 50, fill: '#0A1018', stroke: '#F5B83D', 'stroke-width': 2 }, g);
+var t = T(w, { x: 496, y: y + 36, 'text-anchor': 'middle', 'class': 't-big', fill: '#F5B83D' }, g);
+g.setAttribute('opacity', 0);
+return { g: g, bg: bg, t: t, x: 60 };
+});
+var libLab = document.getElementById('recLib'), desc = document.getElementById('recDesc');
+var FR = { desk: 1, tea: 0.35, obj: 0.06 };
+var TXT = {
+desk: ['Every page', '<b>At a desk, a reference library works.</b> It answers every question thoroughly, and you have time to find the right page.'],
+tea: ['A few pages', '<b>Over tea, the conversation moves faster than the index.</b> You know an answer exists, but you cannot find it in the moment, and your friend changes the subject.'],
+obj: ['Almost none', '<b>Mid-objection, people use what they can recall.</b> The library is out of reach. Four words, held by one sentence, are still there, and each one opens a question to ask.']
+};
+function set(m) {
+spines.forEach(function (s) { s.e.style.opacity = s.k < FR[m] ? 1 : 0.07; });
+tiles.forEach(function (t) { t.bg.setAttribute('fill', m === 'obj' ? '#F5B83D' : '#0A1018'); t.t.setAttribute('fill', m === 'obj' ? '#0A1018' : '#F5B83D'); });
+libLab.textContent = TXT[m][0]; desc.innerHTML = TXT[m][1];
+}
+seg(document.getElementById('recSeg'), set);
+set('desk');
+onView(svg, function () {
+tiles.forEach(function (t, i) { setTimeout(function () { tween(still ? 1 : 800, function (e) { var x = 60 * (1 - e); t.g.setAttribute('transform', 'translate(' + x.toFixed(1) + ',0)'); t.g.setAttribute('opacity', e.toFixed(2)); }); }, i * 140); });
+}, 0.35);
+})();
+
+/* MODULE 2: LIGHT stepper */
+(function () {
+var wrap = document.getElementById('stChips'); if (!wrap) return;
+var STEPS = [
+{ c: 'Start', move: 'Before any answer', title: 'Friendship and prayer', d: 'Every section of the booklet starts here. Its start-here page offers a path to bless, serve, welcome, or honor your friend before you answer anything.', al: 'Rule', a: 'Never tie help or money to faith. A friend who wonders whether your help depends on their answer cannot weigh the gospel freely.', r: '' },
+{ c: 'Burden', move: 'Move 1 &middot; Put the burden back', title: '&ldquo;The Bible is corrupt&rdquo;', d: 'Do not rush to defend. Hand the question back, and leave a stone in your friend&rsquo;s shoe: a question they keep turning over after you part.', al: 'Ask', a: '&ldquo;Corrupt how? The words, or the meaning?&rdquo; and &ldquo;Where does the Quran say the Injil was changed?&rdquo;', r: 'Adapted from Greg Koukl, Tactics.' },
+{ c: 'L', move: 'Move 2 &middot; Use the letters', title: 'Listen for what they mean', d: 'Do they mean the words were changed, or that the meaning was twisted? Their answer tells you which letter you need next.', al: 'Ask', a: '&ldquo;Which verse was changed, and what did it say before?&rdquo;', r: '' },
+{ c: 'I', move: 'Move 2 &middot; Use the letters', title: 'Investigate the Quran together', d: 'Surah 5:46-47 calls the Injil guidance and light, and tells its people to judge by it.', al: 'Ask', a: '&ldquo;Why would God tell Christians to judge by a corrupted book?&rdquo;', r: 'Read together: Surah 5:46-47.' },
+{ c: 'G', move: 'Move 2 &middot; Use the letters', title: 'Go through the timeline', d: 'If the Injil was changed before Muhammad, then 5:47 sends Christians to a corrupt book. If it was changed after, the copies older than Muhammad should differ from ours, and they agree with ours.', al: 'Ask', a: '&ldquo;Was it changed before or after Muhammad?&rdquo;', r: '<a href="#m3">Try it on the timeline below &darr;</a>' },
+{ c: 'H', move: 'Move 2 &middot; Use the letters', title: 'Hold up the evidence', d: 'Codex Sinaiticus dates to about AD 350. More than 5,800 Greek New Testament manuscripts survive. The Great Isaiah Scroll dates to about 125 BC.', al: 'Ask', a: '&ldquo;If it was changed, where is the original?&rdquo;', r: '' },
+{ c: 'T', move: 'Move 2 &middot; Use the letters', title: 'Take and read', d: 'Read Luke or John together, one chapter at a time.', al: 'Ask', a: '&ldquo;Which part of Isa&rsquo;s story do you already know?&rdquo;', r: '' },
+{ c: 'Bridge', move: 'Move 3 &middot; Bridge, then pray', title: 'Open the Injil together', d: 'Point back to 5:47 and invite your friend to read. Luke opens with Zakariya, Yahya, and Maryam, stories your friend already knows.', al: 'Ask', a: '&ldquo;Would you read Luke with me?&rdquo;', r: 'Before you part, ask if you can pray for your friend.' }
+];
+var cur = 0, seen = {}, btns = [];
+var mv = document.getElementById('stMove'), ti = document.getElementById('stTitle'), dd = document.getElementById('stDo'), al = document.getElementById('stAskLab'), as = document.getElementById('stAsk'), rd = document.getElementById('stRead');
+var prev = document.getElementById('stPrev'), next = document.getElementById('stNext'), fill = document.getElementById('stFill'), lab = document.getElementById('stLab');
+STEPS.forEach(function (s, i) {
+var b = document.createElement('button'); b.type = 'button'; b.textContent = s.c;
+if (s.c.length > 1) b.className = 'word';
+b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + s.c);
+b.addEventListener('click', function () { go(i); });
+wrap.appendChild(b); btns.push(b);
+});
+function go(i) {
+cur = Math.max(0, Math.min(STEPS.length - 1, i)); seen[cur] = true; var s = STEPS[cur];
+mv.innerHTML = '<b>' + s.move + '</b>'; ti.innerHTML = s.title; dd.innerHTML = s.d; al.textContent = s.al; as.innerHTML = s.a; rd.innerHTML = s.r;
+btns.forEach(function (b, j) { b.classList.toggle('on', j === cur); b.classList.toggle('seen', !!seen[j]); b.setAttribute('aria-pressed', j === cur ? 'true' : 'false'); });
+prev.disabled = cur === 0; next.disabled = cur === STEPS.length - 1;
+var n = Object.keys(seen).length; fill.style.width = (n / STEPS.length * 100) + '%';
+lab.textContent = n + ' of ' + STEPS.length + ' steps seen' + (n === STEPS.length ? '. One objection, start to finish.' : '');
+}
+prev.addEventListener('click', function () { go(cur - 1); });
+next.addEventListener('click', function () { go(cur + 1); });
+go(0);
+})();
+
+/* MODULE 3: before or after timeline */
+(function () {
+var svg = document.getElementById('tlSvg'); if (!svg) return;
+var X0 = 40, X1 = 600, Y = 150, MIN = -200, MAX = 800, CUT = 610;
+function X(y) { return X0 + (y - MIN) / (MAX - MIN) * (X1 - X0); }
+function lab(y) { return y < 0 ? (-y) + ' BC' : 'AD ' + (y === 0 ? 1 : y); }
+var zb = S('rect', { x: X0, y: Y - 22, width: X(CUT) - X0, height: 44, fill: '#7FA7C9', opacity: 0.1 }, svg);
+var za = S('rect', { x: X(CUT), y: Y - 22, width: X1 - X(CUT), height: 44, fill: '#F5B83D', opacity: 0.1 }, svg);
+S('line', { x1: X0, y1: Y, x2: X1, y2: Y, stroke: '#94A1AF', 'stroke-width': 1.5 }, svg);
+[-200, 0, 200, 400, 600, 800].forEach(function (t) { S('line', { x1: X(t), y1: Y - 5, x2: X(t), y2: Y + 5, stroke: '#94A1AF' }, svg); T(t === 0 ? 'BC | AD' : lab(t), { x: X(t), y: Y + 40, 'text-anchor': 'middle', 'class': 't-axis' }, svg); });
+T('CHANGED BEFORE', { x: X0 + 4, y: Y + 62, 'class': 't-sub', fill: '#7FA7C9' }, svg);
+T('AFTER', { x: X1 - 4, y: Y + 62, 'text-anchor': 'end', 'class': 't-sub', fill: '#F5B83D' }, svg);
+var marks = [
+{ y: -125, t: 'Great Isaiah Scroll', s: 'about 125 BC', row: 0 },
+{ y: 350, t: 'Codex Sinaiticus', s: 'about AD 350', row: 0 },
+{ y: CUT, t: 'Muhammad', s: '7th century AD', row: 1, cut: true }
+];
+var mg = marks.map(function (m) {
+var g = S('g', { opacity: 0 }, svg), x = X(m.y), ty = m.row ? 52 : 26;
+S('line', { x1: x, y1: ty + 22, x2: x, y2: Y - 8, stroke: m.cut ? '#F5B83D' : '#EEE9DD', 'stroke-width': m.cut ? 2 : 1.2, 'stroke-dasharray': m.cut ? '0' : '3 4' }, g);
+S('rect', { x: x - 5, y: Y - 5, width: 10, height: 10, fill: m.cut ? '#F5B83D' : '#EEE9DD', transform: 'rotate(45 ' + x + ' ' + Y + ')' }, g);
+var anchor = m.y < 0 ? 'start' : (m.cut ? 'end' : 'middle'), tx = m.y < 0 ? x - 6 : (m.cut ? x + 60 : x);
+T(m.t, { x: tx, y: ty, 'text-anchor': anchor, 'class': m.cut ? 't-lab hot' : 't-lab' }, g);
+T(m.s, { x: tx, y: ty + 16, 'text-anchor': anchor, 'class': 't-sub' }, g);
+return g;
+});
+var pin = S('g', {}, svg);
+S('line', { x1: 0, y1: Y - 30, x2: 0, y2: Y + 24, stroke: '#F5B83D', 'stroke-width': 3 }, pin);
+S('circle', { cx: 0, cy: Y - 34, r: 7, fill: '#0A1018', stroke: '#F5B83D', 'stroke-width': 2.5 }, pin);
+var rg = document.getElementById('tlRange'), yl = document.getElementById('tlYear'), tag = document.getElementById('tlTag'), desc = document.getElementById('tlDesc');
+function upd() {
+var y = parseInt(rg.value, 10); pin.setAttribute('transform', 'translate(' + X(y).toFixed(1) + ',0)'); yl.textContent = lab(y);
+var before = y < CUT;
+zb.setAttribute('opacity', before ? 0.24 : 0.07); za.setAttribute('opacity', before ? 0.07 : 0.24);
+if (before) { tag.textContent = 'Before Muhammad: 5:47 points to a corrupt book'; tag.className = 'tag';
+desc.innerHTML = '<b>Changed before Muhammad?</b> Then Surah 5:47 tells Christians to judge by a book that was already corrupt. Ask why God would do that.' + (y < -125 ? ' And the Great Isaiah Scroll, copied about 125 BC, would already carry the change.' : ''); }
+else { tag.textContent = 'After Muhammad: older copies should differ'; tag.className = 'tag hot';
+desc.innerHTML = '<b>Changed after Muhammad?</b> Then the copies older than Muhammad should differ from ours. Codex Sinaiticus (about AD 350) and the Great Isaiah Scroll (about 125 BC) agree with ours.'; }
+}
+rg.addEventListener('input', upd);
+upd();
+onView(svg, function () { mg.forEach(function (g, i) { setTimeout(function () { tween(still ? 1 : 700, function (e) { g.setAttribute('opacity', e.toFixed(2)); g.setAttribute('transform', 'translate(0,' + (-16 * (1 - e)).toFixed(1) + ')'); }); }, i * 220); }); }, 0.35);
+})();
+
+/* MODULE 4: generations */
+(function () {
+var svg = document.getElementById('genSvg'); if (!svg) return;
+var GX = [70, 240, 410, 580], NAMES = ['PAUL', 'TIMOTHY', 'FAITHFUL MEN', 'OTHERS ALSO'];
+var GY = [[200], [120, 280], [80, 160, 240, 320], [60, 100, 140, 180, 220, 260, 300, 340]];
+NAMES.forEach(function (n, g) { T(n, { x: GX[g], y: 22, 'text-anchor': 'middle', 'class': 't-axis', fill: g ? '#94A1AF' : '#F5B83D' }, svg); });
+var linkG = S('g', {}, svg), nodeG = S('g', {}, svg), links = [[], [], [], []], nodes = [[], [], [], []];
+for (var g = 1; g < 4; g++) GY[g].forEach(function (y, i) {
+var p = Math.floor(i / 2), x1 = GX[g - 1], y1 = GY[g - 1][p], x2 = GX[g], y2 = y;
+var len = Math.hypot(x2 - x1, y2 - y1);
+var l = S('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#F5B83D', 'stroke-width': 1.6, 'stroke-dasharray': len.toFixed(1), 'stroke-dashoffset': len.toFixed(1) }, linkG);
+links[g].push({ l: l, len: len });
+});
+GY.forEach(function (ys, g) { ys.forEach(function (y) {
+var c = S('circle', { cx: GX[g], cy: y, r: g ? 0 : 12, fill: g ? '#0A1018' : '#F5B83D', stroke: '#F5B83D', 'stroke-width': 2 }, nodeG);
+c.style.transition = 'r .45s ease';
+nodes[g].push(c);
+}); });
+var mode = 'sent', gen = 0, tok = 0;
+var gg = document.getElementById('genGen'), pp = document.getElementById('genPeople'), desc = document.getElementById('genDesc'), nextB = document.getElementById('genNext');
+var SAY = ['<b>Paul holds it.</b> 2 Timothy 2:2 assumes the thing entrusted can be passed on.',
+'<b>Timothy learns the sentence this week.</b> Four words, one sentence, three moves. Small enough to carry, small enough to teach.',
+'<b>Next week, faithful men learn it from Timothy.</b> Nobody had to find the right page. They only had to remember a sentence.',
+'<b>Four generations.</b> A sentence learned this week can be taught to someone else next week.'];
+function counts() { var people = [1, 3, 7, 15][gen]; gg.textContent = (gen + 1) + ' of 4'; pp.textContent = people; }
+function reset() {
+tok++; gen = 0;
+for (var g = 1; g < 4; g++) { links[g].forEach(function (k) { k.l.setAttribute('stroke-dashoffset', k.len.toFixed(1)); k.l.setAttribute('stroke', '#F5B83D'); k.l.removeAttribute('opacity'); }); nodes[g].forEach(function (c) { c.setAttribute('r', 0); c.setAttribute('fill', '#0A1018'); c.setAttribute('stroke', '#F5B83D'); }); }
+nextB.disabled = false; counts();
+desc.innerHTML = mode === 'lib' ? '<b>Paul holds a full reference library.</b> Every answer is in it somewhere.' : SAY[0];
+}
+function grow() {
+if (gen >= 3) return;
+if (mode === 'lib' && gen >= 1) { desc.innerHTML = '<b>The chain stalls here.</b> Timothy cannot find the right page in the moment, so he cannot hand it on next week. A reference library is hard to recall and harder to pass on.'; nextB.disabled = true; return; }
+gen++; var g = gen, my = tok, lib = mode === 'lib';
+links[g].forEach(function (k, i) {
+if (lib) { k.l.setAttribute('stroke', '#6F8193'); k.l.setAttribute('opacity', 0.7); }
+setTimeout(function () { tween(still ? 1 : 650, function (e) { if (tok !== my) return; k.l.setAttribute('stroke-dashoffset', (k.len * (1 - e)).toFixed(1)); }, function () { if (tok !== my) return; var c = nodes[g][i]; c.setAttribute('r', lib ? 7 : 9); if (lib) c.setAttribute('stroke', '#6F8193'); else if (g === 3) c.setAttribute('fill', '#F5B83D'); }); }, i * 70);
+});
+counts();
+desc.innerHTML = lib ? '<b>Timothy received the library.</b> It answers every question, if he can find the page. Try teaching it forward.' : SAY[g];
+if (gen === 3) nextB.disabled = true;
+}
+seg(document.getElementById('genSeg'), function (v) { mode = v; reset(); });
+nextB.addEventListener('click', grow);
+document.getElementById('genReset').addEventListener('click', reset);
+reset();
+onView(svg, function () { if (gen === 0 && mode === 'sent') grow(); }, 0.45);
+})();
+
+/* MODULE 5: seven faiths */
+(function () {
+var box = document.getElementById('faiths'); if (!box) return;
+var F = ['Muslim', 'Hindu', 'Sikh', 'Buddhist', 'Jewish', 'Latter-day Saint', 'Jehovah’s Witness'];
+var ST = ['Tap if near your church', 'Near our church', 'Near, and someone is prepared'];
+var state = F.map(function () { return 0; });
+var nN = document.getElementById('fNear'), nP = document.getElementById('fPrep'), nG = document.getElementById('fGap'), fill = document.getElementById('fFill'), lab = document.getElementById('fLab'), desc = document.getElementById('fDesc');
+var cards = F.map(function (f, i) {
+var b = document.createElement('button'); b.type = 'button'; b.className = 'faith';
+b.innerHTML = '<b>' + f + '</b><span>' + ST[0] + '</span>';
+b.setAttribute('aria-label', f + ': ' + ST[0]);
+b.addEventListener('click', function () { state[i] = (state[i] + 1) % 3; paint(i); });
+box.appendChild(b); return b;
+});
+function paint(last) {
+var near = 0, prep = 0;
+cards.forEach(function (b, i) { var s = state[i]; b.classList.toggle('near', s === 1); b.classList.toggle('prep', s === 2); b.querySelector('span').textContent = ST[s]; b.setAttribute('aria-label', F[i] + ': ' + ST[s]); if (s) near++; if (s === 2) prep++; });
+var gap = near - prep;
+nN.textContent = near; nP.textContent = prep; nG.textContent = gap;
+fill.style.width = (near ? prep / near * 100 : 0) + '%';
+lab.textContent = near ? prep + ' of ' + near + ' nearby faiths have someone prepared' : 'Start by tapping a faith';
+if (!near) { desc.innerHTML = '158 million Muslims live outside the 10/40 Window, more than half of them in African countries with large national churches. <a href="the-158-million-muslims-the-1040.html">See where they live &rarr;</a>'; return; }
+if (gap === 0) { desc.innerHTML = '<b>Every nearby faith has someone prepared.</b> Now ask who those people have trained, and with what tool.'; return; }
+var open = F.filter(function (f, i) { return state[i] === 1; });
+desc.innerHTML = '<b>' + gap + (gap === 1 ? ' conversation' : ' conversations') + ' next door with no one ready:</b> ' + open.join(', ') + '. Each booklet section starts with friendship and prayer, then gives four words and four objections.';
+}
+paint();
+})();
+
+/* MODULE 6: accordion */
+(function () {
+var audit = document.getElementById('audit'); if (!audit) return;
+var cards = [].slice.call(audit.querySelectorAll('.qcard')), seen = {};
+var fill = document.getElementById('auditFill'), lab = document.getElementById('auditLab');
+cards.forEach(function (card, i) {
+var head = card.querySelector('.head');
+head.addEventListener('click', function () {
+var open = card.classList.toggle('open'); head.setAttribute('aria-expanded', open ? 'true' : 'false');
+if (open) { card.classList.add('reviewed'); seen[i] = true; }
+var n = Object.keys(seen).length; fill.style.width = (n / cards.length * 100) + '%';
+lab.textContent = n + ' of ' + cards.length + ' opened' + (n === cards.length ? '. Now take them to your team.' : '');
+});
+});
+})();
+</script>
+</body>
+</html>

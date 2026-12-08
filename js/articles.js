@@ -7,6 +7,8 @@
    Topics (cats), space separated: data strategy migration bible frontier culture
    ========================================================================== */
 window.CN_ARTICLES = [
+  { href: "the-magi-took-the-southern-road-home.html", title: "The Magi Took the Southern Road Home", blurb: "Matthew gives the trip home one sentence. Put it on a map, and it points south to Arabia, where the frankincense still grows.", cats: "bible frontier" },
+  { href: "four-words-one-gospel.html", title: "Four Words, One Gospel", blurb: "Under pressure, people use what they can recall. Four words per faith, one sentence, and three moves for every objection.", cats: "bible strategy culture" },
   { href: "the-158-million-muslims-the-1040.html", title: "The 158 Million Muslims the 10/40 Window Misses", blurb: "If they were one country, it would rank fourth in the world. Filter a priority list by the Window, and they disappear.", cats: "data frontier strategy" },
   { href: "the-largest-cities-on-earth-is-filling.html", title: "The Largest Cities on Earth Are Filling Up With Villages", blurb: "Megacities grow by arrival, one family from one district at a time. Research the city for the sake of the village.", cats: "migration strategy data" },
   { href: "pakistan-passes-indonesia-as-most.html", title: "Pakistan Passes Indonesia", blurb: "A near tie in raw people group totals becomes a 15 million gap once you count who actually follows Islam.", cats: "data frontier" },

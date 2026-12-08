@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Magi Took the Southern Road Home | Clarity for the Nations</title>
+<meta name="description" content="Matthew gives the Magi's trip home one sentence. Put it on a map, and it points south to Arabia, where the frankincense still grows. An interactive piece from Clarity for the Nations by Bud Houston.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shell.css">
+<script>document.documentElement.className += ' js';</script>
+<style>
+:root{
+--ink:#0A1018;--panel:#101924;--line:#22303F;--land:#2F4358;--paper:#EEE9DD;--muted:#94A1AF;--lamp:#F5B83D;
+--steel:#7FA7C9;--pale:#B7C9D9;--slate:#6F8193;
+--display:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;
+--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:17px;line-height:1.6}
+svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.narrow{max-width:960px}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--lamp);box-shadow:0 0 12px rgba(245,184,61,.55);z-index:60}
+
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.eyebrow b{color:var(--lamp);font-weight:500}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:.005em;text-wrap:balance}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero-art{position:absolute;inset:0;pointer-events:none;max-width:1440px;margin:0 auto}
+.hero-art svg{position:absolute;right:0;top:40%;transform:translateY(-50%);width:54%;height:auto}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(10,16,24,.93) 36%,rgba(10,16,24,0) 64%)}
+.hero-inner{position:relative;z-index:2;padding:60px 28px 0}
+.hero h1{font-size:clamp(54px,7.8vw,108px);max-width:7.6em;margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--lamp)}
+.hero .lede{font-size:19px;max-width:31em;margin:24px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:44px 0 0;border:1px solid var(--line);background:rgba(16,25,36,.88)}
+.stat{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat .num{font-family:var(--display);font-weight:800;font-size:76px;line-height:.8;color:var(--lamp);font-variant-numeric:tabular-nums}
+.stat .lab{font-size:15.5px;line-height:1.4}
+.map-note{position:relative;z-index:2;margin:18px 0 0;padding-bottom:30px;text-align:right;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+
+/* intro copy */
+.copy{padding:72px 0 0}
+.copy p{font-size:19px;line-height:1.65;max-width:34em;margin:0}
+.copy p+p{margin-top:18px}
+.copy p.dim{color:var(--muted)}
+.copy a{color:var(--lamp)}
+.verse{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(32px,4.2vw,52px);line-height:.98;max-width:16em;margin:0 0 28px}
+.verse em{font-style:normal;color:var(--lamp)}
+.verse small{display:block;margin-top:12px;font:500 12px/1.5 var(--mono);letter-spacing:.12em;color:var(--muted)}
+
+/* modules */
+.mod{padding:96px 0 0}
+.mod-head{display:grid;gap:14px;margin-bottom:28px;max-width:46em}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.kicker b{color:var(--lamp);font-weight:500}
+.mod h2{font-size:clamp(42px,5.4vw,70px)}
+.mod .intro{color:var(--muted);font-size:17.5px;margin:0;max-width:40em}
+.viz{position:relative;border:1px solid var(--line);background:var(--panel);padding:28px}
+.viz::before{content:"";position:absolute;left:-1px;top:-1px;width:64px;height:3px;background:var(--lamp)}
+.viz+.viz{margin-top:20px}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.seg button{font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--paper);background:none;border:1.5px solid var(--line);border-radius:2px;padding:11px 14px;cursor:pointer;transition:border-color .15s,color .15s,background-color .15s}
+.seg button:hover{border-color:var(--lamp)}
+.seg button.on{background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:500 13px/1.55 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:11px 18px;border:1.5px solid var(--lamp);border-radius:2px;background:none;color:var(--lamp);cursor:pointer;transition:background-color .15s,color .15s}
+.btn:hover{background:var(--lamp);color:var(--ink)}
+.btn.solid{background:var(--lamp);color:var(--ink)}
+.btn.solid:hover{background:var(--paper);border-color:var(--paper)}
+.btn.lg{padding:15px 24px;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.readout{margin-top:22px;padding:14px 18px;border-left:3px solid var(--lamp);background:var(--ink);font-size:16.5px;line-height:1.55;min-height:3.6em}
+.readout b{color:var(--lamp);font-weight:600}
+.readout a{color:var(--lamp)}
+.caption{margin:14px 0 0;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;line-height:1.55;color:var(--muted)}
+.tag{display:inline-block;font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border:1px dashed var(--muted);color:var(--muted)}
+.tag.hot{border:1px solid var(--lamp);color:var(--lamp)}
+.vrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:20px}
+.figs{display:flex;flex-wrap:wrap;gap:0;margin-top:20px;border:1px solid var(--line)}
+.figs div{flex:1 1 160px;padding:14px 18px;font-size:14px;color:var(--muted)}
+.figs div+div{border-left:1px solid var(--line)}
+.figs b{display:block;font-family:var(--display);font-weight:800;font-size:44px;line-height:.9;color:var(--paper);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.figs b.hot{color:var(--lamp)}
+.figs a{color:var(--lamp)}
+
+/* svg text */
+.t-axis{font-family:var(--mono);font-size:12px;fill:#94A1AF;letter-spacing:.04em}
+.t-lab{font-family:var(--mono);font-size:14px;font-weight:500;fill:#EEE9DD}
+.t-lab.hot{fill:#F5B83D}
+.t-sub{font-family:var(--mono);font-size:12px;fill:#94A1AF}
+.t-sea{font-family:var(--mono);font-size:11px;fill:#3B5673;letter-spacing:.14em}
+.t-big{font-family:var(--display);font-size:24px;font-weight:800}
+.hit{cursor:pointer;outline:none}
+.hit:focus-visible circle,.hit:focus-visible rect{stroke:#F5B83D;stroke-width:3}
+
+/* range */
+.range{margin-top:16px}
+.range label{display:flex;justify-content:space-between;gap:12px;font:500 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.range label b{color:var(--lamp);font-weight:500}
+input[type=range]{width:100%;accent-color:#F5B83D;height:30px;cursor:pointer;margin:0}
+
+/* people cards */
+.peoples{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}
+.people{border:1px solid var(--line);background:var(--ink);padding:18px 18px 16px}
+.people h3{font-size:clamp(32px,3.6vw,44px);margin:10px 0 8px}
+.people p{margin:0;color:var(--muted);font-size:15px}
+
+/* accordion */
+.audit{border:1px solid var(--line);background:var(--panel)}
+.qcard+.qcard{border-top:1px solid var(--line)}
+.qcard .head{width:100%;display:flex;align-items:center;gap:16px;text-align:left;background:none;border:0;color:var(--paper);font:inherit;padding:20px 24px;cursor:pointer}
+.qcard .qn{flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--lamp);color:var(--lamp);font:500 13px/1 var(--mono);border-radius:2px;transition:background-color .2s,color .2s}
+.qcard.reviewed .qn{background:var(--lamp);color:var(--ink)}
+.qcard .qt{flex:1;font-family:var(--display);font-weight:800;font-size:30px;line-height:1;text-transform:uppercase}
+.qcard .chev{font:500 22px/1 var(--mono);color:var(--lamp);transition:transform .25s}
+.qcard.open .chev{transform:rotate(45deg)}
+.qcard .body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.qcard.open .body{max-height:560px}
+.qcard .body-in{padding:0 24px 22px 76px;color:var(--muted)}
+.qcard .body-in p{margin:0 0 10px}
+.qcard .body-in p.q{color:var(--paper);font-size:18px;line-height:1.5}
+.qcard .body-in a{color:var(--lamp)}
+.meter{height:6px;background:var(--line);margin-top:20px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--lamp);transition:width .5s ease}
+.meter-lab{font:500 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.method{margin-top:28px;padding-top:18px;border-top:1px dashed var(--line);font-size:14.5px;color:var(--muted);max-width:52em}
+.method b{color:var(--paper);font-weight:600}
+.method a{color:var(--lamp)}
+
+/* quote + closing */
+.quoteband{margin-top:104px;background:var(--lamp);color:var(--ink);padding:72px 0}
+.quoteband .q{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(38px,4.8vw,64px);line-height:.95;max-width:17em;margin:0;text-wrap:balance}
+.quoteband .q+.q{margin-top:34px;padding-top:34px;border-top:1px solid rgba(10,16,24,.25)}
+.quoteband .qsrc{display:block;margin-top:12px;font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#3A2C0C}
+.closing{padding:96px 0 0}
+.closing-box{border:1px solid var(--line);background:var(--panel);padding:48px 40px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.closing-box h2{font-size:clamp(44px,6vw,86px);max-width:12em}
+.afoot{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;font:500 12.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.afoot a{color:var(--muted);text-decoration:none;border-bottom:1.5px solid transparent}
+.afoot a:hover{color:var(--lamp);border-bottom-color:var(--lamp)}
+
+@media (max-width:900px){
+.stats{grid-template-columns:1fr}
+.stat+.stat{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:680px){
+body{font-size:16px}
+.wrap{padding:0 18px}
+.hero{display:flex;flex-direction:column}
+.hero-inner{padding:44px 18px 0;order:1}
+.hero-art{position:relative;order:2;inset:auto;margin-top:18px}
+.hero-art svg{position:relative;top:auto;transform:none;width:100%}
+.hero-art::after{display:none}
+.map-note{order:3;text-align:left;padding:10px 18px 26px;margin:0}
+.stat .num{font-size:64px}
+.copy{padding-top:52px}
+.copy p{font-size:17.5px}
+.mod{padding-top:72px}
+.viz{padding:20px 16px}
+.figs div+div{border-left:0;border-top:1px solid var(--line)}
+.qcard .head{padding:18px 16px;gap:12px}
+.qcard .qt{font-size:24px}
+.qcard .body-in{padding:0 16px 20px}
+.closing-box{padding:30px 22px}
+.quoteband{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<script src="js/shell.js" data-part="header"></script>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-art" aria-hidden="true"><svg id="heroArt" viewBox="0 0 700 440" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div class="wrap hero-inner">
+<p class="eyebrow">Clarity for the Nations &middot; <b>Bible &amp; Frontier</b></p>
+<h1>The Magi took the <em>southern road</em> home.</h1>
+<p class="lede">Matthew gives their trip home a single sentence. Put it on a map, add what Daniel and a Dead Sea Scroll contribute, and the road points to Arabia, where the frankincense still grows.</p>
+<div class="stats">
+<div class="stat"><span class="num" data-target="6">0</span><span class="lab">miles from Jerusalem south to Bethlehem, where the road home began</span></div>
+<div class="stat"><span class="num" data-target="10">0</span><span class="lab">years, roughly, that Babylon&rsquo;s king lived at an Arabian oasis in Daniel&rsquo;s lifetime</span></div>
+<div class="stat"><span class="num" data-target="2">0</span><span class="lab">Frontier People Groups in Dhofar, where the frankincense grows</span></div>
+</div>
+</div>
+<p class="map-note wrap">A star over Bethlehem and the road south toward Arabia. Illustrative.</p>
+</section>
+
+<section class="copy">
+<div class="wrap">
+<p class="verse reveal">&ldquo;Warned in a dream not to return to Herod, they departed to their own country <em>by another way.</em>&rdquo;<small>Matthew 2:12</small></p>
+<p class="reveal">Last December&rsquo;s series argued that the Magi came from Arabia. This update adds two more pieces of evidence. The first puts the prophet Daniel back into the Arabian story. The second is that one sentence about the road home.</p>
+<p class="reveal">The question is bigger than where to put the camels in the nativity set. If the Magi were Arabs, Jesus&rsquo; first Gentile worshipers came from today&rsquo;s least-reached peoples.</p>
+<p class="reveal dim">Scroll through, and work the controls. <a href="christmas-and-the-nations.html">Catch up on the series &rarr;</a></p>
+</div>
+</section>
+
+<!-- MODULE 1: ROAD HOME -->
+<section class="mod" id="m1">
+<div class="wrap narrow">
+<div class="mod-head">
+<p class="kicker reveal"><b>01</b> / Matthew 2:12 on a map</p>
+<h2 class="reveal">Which way is home?</h2>
+<p class="intro reveal">Bethlehem sits about six miles south of Jerusalem. Choose a destination and watch the road the Magi would have to take to obey the dream.</p>
+</div>
+<div class="viz reveal">
+<div class="seg" id="roadSeg" role="group" aria-label="Route home">
+<button type="button" class="on" data-v="herod" aria-pressed="true">What Herod expected</button>
+<button type="button" data-v="persia" aria-pressed="false">Home to Persia</button>
+<button type="button" data-v="arabia" aria-pressed="false">Home to Arabia</button>
+</div>
+<svg id="roadSvg" viewBox="0 0 640 600" width="100%" role="img" aria-label="Schematic map of Judea showing Jerusalem, Bethlehem, Hebron, the Judean wilderness, the Jordan Valley, the Dead Sea, the Negev, and the incense road from Gaza to Petra"></svg>
+<div class="vrow"><span class="tag" id="roadTag">Back through Herod&rsquo;s capital</span></div>
+<div class="figs">
+<div><b id="roadThru">Yes</b>passes through Jerusalem</div>
+<div><b id="roadDet">None</b>detour needed to avoid it</div>
+</div>
+<div class="readout" id="roadDesc"></div>
+<p class="caption">Schematic map, places at their approximate positions. Roads drawn from the essay&rsquo;s description, not traced from a survey of ancient routes.</p>
+</div>
+</div>
+</section>
+
+<!-- MODULE 2: REACH INTO ARABIA -->
+<section class="mod" id="m2">
+<div class="wrap narrow">
+<div class="mod-head">
+<p class="kicker reveal"><b>02</b> / Babylon and Persia both reached into Arabia</p>
+<h2 class="reveal">Daniel&rsquo;s world had a road south</h2>
+<p class="intro reveal">Switch between eras, then tap any place for what the inscriptions and Scripture say about it.</p>
+</div>
+<div class="viz reveal">
+<div class="seg" id="eraSeg" role="group" aria-label="Era">
+<button type="button" class="on" data-v="bab" aria-pressed="true">Babylon&rsquo;s reach</button>
+<button type="button" data-v="per" aria-pressed="false">Persia&rsquo;s reach</button>
+<button type="button" data-v="now" aria-pressed="false">The road today</button>
+</div>
+<svg id="eraSvg" viewBox="0 0 640 560" width="100%" role="group" aria-label="Schematic map of Arabia, Babylon, Persia, and Egypt with clickable places"></svg>
+<div class="readout" id="eraDesc"></div>
+<div class="readout" id="placeDesc" style="border-left-color:#7FA7C9">Tap a place on the map.</div>
+<p class="caption" id="eraCap">Schematic map. Places at approximate positions.</p>
+</div>
+</div>
+</section>
+
+<!-- MODULE 3: CHAIN OF EVIDENCE -->
+<section class="mod" id="m3">
+<div class="wrap narrow">
+<div class="mod-head">
+<p class="kicker reveal"><b>03</b> / How Daniel&rsquo;s teaching could travel</p>
+<h2 class="reveal">A case, not a proof</h2>
+<p class="intro reveal">No ancient text says Arabian sages learned from Daniel. Here is the chain the essay builds. Tap a link to read it, then filter to only what is documented and see where the gap sits.</p>
+</div>
+<div class="viz reveal">
+<div class="seg" id="chainSeg" role="group" aria-label="Which links to show">
+<button type="button" class="on" data-v="all" aria-pressed="true">Every link</button>
+<button type="button" data-v="doc" aria-pressed="false">Only what is documented</button>
+</div>
+<svg id="chainSvg" viewBox="0 0 640 470" width="100%" role="group" aria-label="Seven links from Daniel in Babylon to the Magi in Bethlehem"></svg>
+<div class="readout" id="chainDesc"></div>
+<div class="meter" aria-hidden="true"><i id="chainFill"></i></div>
+<p class="meter-lab" id="chainLab">0 of 7 links read</p>
+</div>
+</div>
+</section>
+
+<!-- MODULE 4: FROM THE EAST -->
+<section class="mod" id="m4">
+<div class="wrap narrow">
+<div class="mod-head">
+<p class="kicker reveal"><b>04</b> / A fair objection</p>
+<h2 class="reveal">&ldquo;From the east,&rdquo; and Yemen is south</h2>
+<p class="intro reveal">Matthew says the Magi came &ldquo;from the east&rdquo; (Matthew 2:1). Genesis answers the objection. Tap a name from Isaiah 60 to trace it.</p>
+</div>
+<div class="viz reveal">
+<svg id="eastSvg" viewBox="0 0 640 400" width="100%" role="group" aria-label="Names from Isaiah 60 traced to Abraham's sons and to the east"></svg>
+<div class="controls">
+<button type="button" class="btn" id="eastAll">Trace every name</button>
+<button type="button" class="btn" id="eastClear">Clear</button>
+</div>
+<div class="meter" aria-hidden="true"><i id="eastFill"></i></div>
+<p class="meter-lab" id="eastLab">0 of 5 names traced</p>
+<div class="readout" id="eastDesc">Start with any name on the left.</div>
+<p class="caption">For a Jewish reader, &ldquo;the east&rdquo; included the Arabian caravan peoples. The road home cannot settle the question on its own. It fits Arabia better than Persia, and it fits Isaiah.</p>
+</div>
+</div>
+</section>
+
+<!-- MODULE 5: STILL WAITING -->
+<section class="mod" id="m5">
+<div class="wrap narrow">
+<div class="mod-head">
+<p class="kicker reveal"><b>05</b> / The road home runs through the least reached</p>
+<h2 class="reveal">Follow the frankincense to its source</h2>
+<p class="intro reveal">The trees still grow in Dhofar, the mountains of southern Oman along the Yemen border. Drag through the years and count how long one of its languages has waited.</p>
+</div>
+<div class="viz reveal">
+<svg id="waitSvg" viewBox="0 0 640 190" width="100%" role="img" aria-label="Mehri has had portions of Scripture since 1902 and still has no New Testament"></svg>
+<div class="range">
+<label for="waitRange"><span>Year</span><b id="waitYear">1902</b></label>
+<input type="range" id="waitRange" min="1902" max="2026" step="1" value="1902">
+</div>
+<div class="readout" id="waitDesc"></div>
+<div class="peoples">
+<div class="people"><span class="tag hot">Frontier People Group</span><h3>Jibbali (Shahari)</h3><p>Lives in Dhofar and speaks a South Arabian language distinct from Arabic.</p></div>
+<div class="people"><span class="tag hot">Frontier People Group</span><h3>Mahra</h3><p>Lives in Dhofar and speaks Mehri, a South Arabian language distinct from Arabic.</p></div>
+</div>
+<div class="controls"><a class="btn" href="https://joshuaproject.net" target="_blank" rel="noopener">Explore Joshua Project data &rarr;</a><a class="btn" href="pray.html">Pray for frontier peoples &rarr;</a></div>
+<p class="caption">Scripture status as stated in the essay. People group classification: Joshua Project profiles for the Shahari (Jibbali) and the Mahra in Oman.</p>
+</div>
+</div>
+</section>
+
+<!-- MODULE 6: QUESTIONS -->
+<section class="mod" id="m6">
+<div class="wrap narrow">
+<div class="mod-head">
+<p class="kicker reveal"><b>06</b> / Questions for your team this Christmas</p>
+<h2 class="reveal">Where do your Magi come from?</h2>
+<p class="intro reveal">Three questions from the essay. Open each one; the bar fills as you go.</p>
+</div>
+<div class="audit reveal" id="audit">
+<div class="qcard"><button type="button" class="head" aria-expanded="false" aria-controls="qb1"><span class="qn">1</span><span class="qt">The story you tell</span><span class="chev" aria-hidden="true">+</span></button><div class="body" id="qb1"><div class="body-in"><p class="q">When your church tells the Christmas story, where do the Magi come from, and does that version point anyone toward a people who still need to hear?</p><p>Isaiah 60 names the caravan peoples. <a href="christmas-and-the-nations.html">Christmas and the Nations &rarr;</a></p></div></div></div>
+<div class="qcard"><button type="button" class="head" aria-expanded="false" aria-controls="qb2"><span class="qn">2</span><span class="qt">Pray by name</span><span class="chev" aria-hidden="true">+</span></button><div class="body" id="qb2"><div class="body-in"><p class="q">Can your missions team name one people group of the Arabian Peninsula, such as the Mahra or the Jibbali, and does anyone pray for them by name this December?</p><p><a href="pray.html">Open the frontier peoples map &rarr;</a></p></div></div></div>
+<div class="qcard"><button type="button" class="head" aria-expanded="false" aria-controls="qb3"><span class="qn">3</span><span class="qt">Ask the workers</span><span class="chev" aria-hidden="true">+</span></button><div class="body" id="qb3"><div class="body-in"><p class="q">Which agency in your church&rsquo;s partnerships has workers on the Arab Peninsula, and when did someone last ask them what they need?</p><p>Yemen&rsquo;s homeland is hard to enter. Its diaspora is not. <a href="when-the-homeland-is-unreachable.html">When the Homeland Is Unreachable &rarr;</a></p></div></div></div>
+</div>
+<div class="meter" aria-hidden="true"><i id="auditFill"></i></div>
+<p class="meter-lab" id="auditLab">0 of 3 opened</p>
+<div class="method"><b>Sources named in the essay.</b> Herodotus, Histories 1.101, 3.88, 3.97. Justin Martyr, Dialogue with Trypho 77 to 78. C. J. Gadd, &ldquo;The Harran Inscriptions of Nabonidus,&rdquo; Anatolian Studies 8 (1958); Paul-Alain Beaulieu, The Reign of Nabonidus (Yale, 1989). Dedan governor inscription JSLih 349 (OCIANA). Minaean traders inscription RES 3022 (DASI). Prayer of Nabonidus 4Q242, John J. Collins, Discoveries in the Judaean Desert XXII (1996). Joshua Project people group profiles. Maps on this page are schematic.</div>
+</div>
+</section>
+
+<!-- QUOTES -->
+<section class="quoteband">
+<div class="wrap narrow">
+<p class="q reveal">&ldquo;If the Magi were Arabs, Jesus&rsquo; first Gentile worshipers came from today&rsquo;s least-reached peoples.&rdquo;</p>
+<p class="q reveal">&ldquo;The frankincense still grows in Dhofar. The people who harvest it are still waiting to hear.&rdquo;<span class="qsrc">Bud Houston, Clarity for the Nations</span></p>
+</div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+<div class="wrap narrow">
+<div class="closing-box reveal">
+<p class="eyebrow"><b>The takeaway</b></p>
+<h2>The road home runs through the least reached.</h2>
+<a class="btn solid lg" href="https://clarity4thenations.substack.com/p/the-magi-took-the-southern-road-home" target="_blank" rel="noopener">Read the full essay &rarr;</a>
+</div>
+<nav class="afoot" aria-label="More from Clarity for the Nations">
+<a href="articles.html">&larr; All articles</a>
+<a href="index.html">Home</a>
+<a href="christmas-and-the-nations.html">Christmas and the Nations</a>
+<a href="https://clarity4thenations.substack.com" target="_blank" rel="noopener">Clarity for the Nations on Substack</a>
+</nav>
+</div>
+</section>
+
+</main>
+
+<script src="js/shell.js" data-part="footer"></script>
+<script>
+var NS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, parent) { var e = document.createElementNS(NS, tag); if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function T(txt, attrs, parent) { var e = S('text', attrs, parent); e.textContent = txt; return e; }
+function tween(dur, fn, done) { var s = performance.now(); function f(n) { var k = Math.min((n - s) / dur, 1), e = 1 - Math.pow(1 - k, 3); fn(e); if (k < 1) requestAnimationFrame(f); else if (done) done(); } requestAnimationFrame(f); }
+function onView(node, cb, th) { if (!node) return; if (!('IntersectionObserver' in window)) { cb(); return; } var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cb(); o.unobserve(e.target); } }); }, { threshold: th || 0.3 }); o.observe(node); }
+function seg(el, cb) { var bs = [].slice.call(el.querySelectorAll('button')); bs.forEach(function (b) { b.addEventListener('click', function () { bs.forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); cb(b.getAttribute('data-v')); }); }); }
+function pressable(node, label, fn) { node.setAttribute('tabindex', '0'); node.setAttribute('role', 'button'); node.setAttribute('aria-label', label); node.setAttribute('class', ((node.getAttribute('class') || '') + ' hit').trim()); node.addEventListener('click', fn); node.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); }
+function pts(a) { return a.map(function (p) { return p[0] + ',' + p[1]; }).join(' '); }
+function pathOf(a) { return 'M' + a.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L'); }
+function rnd(n) { var s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); }
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* progress bar */
+(function () { var bar = document.getElementById('progress'); function f() { var h = document.documentElement, m = h.scrollHeight - h.clientHeight; bar.style.width = (m > 0 ? h.scrollTop / m * 100 : 0) + '%'; } document.addEventListener('scroll', f, { passive: true }); f(); })();
+
+/* reveal on scroll */
+(function () {
+var ns = document.querySelectorAll('.reveal');
+if (!('IntersectionObserver' in window)) { ns.forEach(function (n) { n.classList.add('in'); }); return; }
+var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } }); }, { threshold: 0.15 });
+ns.forEach(function (n) { o.observe(n); });
+})();
+
+/* count-up stats */
+(function () {
+function run() { document.querySelectorAll('.stat .num').forEach(function (n) { var t = parseFloat(n.dataset.target), d = parseInt(n.dataset.dec || '0', 10), s = n.dataset.suffix || ''; tween(1500, function (e) { n.textContent = (e * t).toFixed(d) + s; }, function () { n.textContent = t.toFixed(d) + s; }); }); }
+if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+})();
+
+/* hero: star, two roads, a traveler heading south */
+(function () {
+var svg = document.getElementById('heroArt'); if (!svg) return;
+for (var i = 0; i < 46; i++) S('circle', { cx: (rnd(i + 1) * 700).toFixed(1), cy: (rnd(i + 50) * 200).toFixed(1), r: (0.6 + rnd(i + 90) * 1.1).toFixed(2), fill: '#EEE9DD', opacity: (0.2 + rnd(i + 120) * 0.4).toFixed(2) }, svg);
+var B = [420, 190];
+S('path', { d: 'M420 190 C 418 150, 410 110, 404 60 S 396 10, 392 -10', fill: 'none', stroke: '#2F4358', 'stroke-width': 2, 'stroke-dasharray': '3 7' }, svg);
+T('JERUSALEM', { x: 414, y: 104, 'text-anchor': 'end', 'class': 't-axis' }, svg);
+S('circle', { cx: 407, cy: 110, r: 5, fill: '#0A1018', stroke: '#94A1AF', 'stroke-width': 1.6 }, svg);
+var road = S('path', { id: 'heroRoad', d: 'M420 190 C 400 250, 360 290, 420 340 S 560 380, 620 430', fill: 'none', stroke: '#F5B83D', 'stroke-width': 2.2, 'stroke-dasharray': '2 6', opacity: 0.85 }, svg);
+S('circle', { cx: B[0], cy: B[1], r: 6, fill: '#EEE9DD' }, svg);
+T('BETHLEHEM', { x: 434, y: 194, 'class': 't-axis', fill: '#EEE9DD' }, svg);
+T('TO ARABIA', { x: 610, y: 410, 'text-anchor': 'end', 'class': 't-axis', fill: '#F5B83D' }, svg);
+S('circle', { cx: 420, cy: 46, r: 30, fill: '#F5B83D', opacity: 0.12 }, svg);
+S('path', { d: 'M420 18 L426 40 L448 46 L426 52 L420 74 L414 52 L392 46 L414 40 Z', fill: '#F5B83D' }, svg);
+var dot = S('circle', { r: 5, fill: '#F5B83D' }, svg);
+if (still) { var p0 = road.getPointAtLength(road.getTotalLength() * 0.5); dot.setAttribute('cx', p0.x); dot.setAttribute('cy', p0.y); return; }
+var L = road.getTotalLength(), t0 = null;
+function step(t) { if (t0 === null) t0 = t; var k = ((t - t0) / 9000) % 1, p = road.getPointAtLength(L * k); dot.setAttribute('cx', p.x.toFixed(1)); dot.setAttribute('cy', p.y.toFixed(1)); requestAnimationFrame(step); }
+requestAnimationFrame(step);
+})();
+
+/* MODULE 1: road home (Judea) */
+(function () {
+var svg = document.getElementById('roadSvg'); if (!svg) return;
+S('rect', { x: 0, y: 0, width: 640, height: 600, fill: '#17222E' }, svg);
+S('polygon', { points: '0,0 198,0 194,20 181,35 158,95 135,149 109,200 80,236 53,263 0,285', fill: '#0A1018' }, svg);
+T('MEDITERRANEAN', { x: 18, y: 130, 'class': 't-sea' }, svg);
+S('path', { d: 'M378 119 C384 95 372 75 382 55 S380 30 386 0', fill: 'none', stroke: '#3B5673', 'stroke-width': 2.5 }, svg);
+S('polygon', { points: '378,119 393,170 388,260 373,320 360,350 342,320 345,230 360,140', fill: '#0A1018', stroke: '#2F4358' }, svg);
+T('DEAD SEA', { x: 402, y: 244, 'class': 't-sea' }, svg);
+S('path', { d: 'M360 350 L296 600', fill: 'none', stroke: '#22303F', 'stroke-width': 1.5, 'stroke-dasharray': '2 5' }, svg);
+T('JUDEAN', { x: 316, y: 182, 'text-anchor': 'middle', 'class': 't-sea' }, svg);
+T('WILDERNESS', { x: 316, y: 196, 'text-anchor': 'middle', 'class': 't-sea' }, svg);
+T('JORDAN VALLEY', { x: 398, y: 64, 'class': 't-sea' }, svg);
+T('NEGEV', { x: 228, y: 352, 'class': 't-sea' }, svg);
+var INC = [[109, 200], [150, 300], [172, 340], [186, 413], [260, 500], [357, 551], [400, 600]];
+S('path', { d: pathOf(INC), fill: 'none', stroke: '#6F8193', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, svg);
+T('INCENSE ROAD', { x: 172, y: 446, 'text-anchor': 'end', 'class': 't-sub' }, svg);
+T('to the caravan towns of Arabia', { x: 404, y: 590, 'class': 't-sub' }, svg);
+var R = {
+herod: [[296, 140], [304, 116], [308, 60], [312, 0]],
+persia: [[296, 140], [318, 150], [338, 128], [352, 104], [363, 92], [374, 78], [392, 44], [408, 0]],
+persiaAlt: [[296, 140], [304, 116], [330, 70], [352, 0]],
+arabia: [[296, 140], [270, 191], [230, 235], [191, 275], [172, 340], [186, 413], [260, 500], [357, 551], [400, 600]]
+};
+var altP = S('path', { d: pathOf(R.persiaAlt), fill: 'none', stroke: '#7FA7C9', 'stroke-width': 2, 'stroke-dasharray': '4 6', opacity: 0 }, svg);
+var route = S('path', { d: '', fill: 'none', stroke: '#F5B83D', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+var ring = S('circle', { cx: 304, cy: 116, r: 16, fill: 'none', stroke: '#94A1AF', 'stroke-width': 1.5, 'stroke-dasharray': '3 4' }, svg);
+function place(x, y, name, sub, end) {
+S('circle', { cx: x, cy: y, r: 6, fill: '#0A1018', stroke: '#EEE9DD', 'stroke-width': 2 }, svg);
+var dx = end ? -14 : 14;
+T(name, { x: x + dx, y: y + 4, 'text-anchor': end ? 'end' : 'start', 'class': 't-lab' }, svg);
+if (sub) T(sub, { x: x + dx, y: y + 19, 'text-anchor': end ? 'end' : 'start', 'class': 't-sub' }, svg);
+}
+place(304, 116, 'JERUSALEM', 'Herod’s capital', false);
+place(296, 140, 'BETHLEHEM', 'about 6 miles south', true);
+place(270, 191, 'HEBRON', '', true);
+place(109, 200, 'GAZA', '', true);
+place(357, 551, 'PETRA', '', false);
+S('circle', { cx: 296, cy: 140, r: 10, fill: '#F5B83D', opacity: 0.25 }, svg);
+var trav = S('circle', { r: 7, fill: '#F5B83D', stroke: '#0A1018', 'stroke-width': 2, opacity: 0 }, svg);
+var tag = document.getElementById('roadTag'), thru = document.getElementById('roadThru'), det = document.getElementById('roadDet'), desc = document.getElementById('roadDesc');
+var INFO = {
+herod: ['Back through Herod’s capital', 'Yes', 'None', '', '<b>What Herod expected.</b> Bethlehem is about six miles south of Jerusalem. Herod expected the Magi to come back north through his city. The dream told them not to.'],
+persia: ['Wilderness detour', 'Avoided', 'Wilderness', 'hot', '<b>Travelers headed to Persia had a harder choice.</b> The main roads north and east ran back through Jerusalem (dashed blue). Avoiding Herod meant cutting east through the Judean wilderness to the Jordan Valley. Possible, but a wilderness detour.'],
+arabia: ['No detour: home was already south', 'No', 'None', 'hot', '<b>For travelers headed to Arabia, home was already south.</b> The road ran through Hebron into the Negev, where it met the incense road linking Gaza to Petra and, beyond Petra, the caravan towns of Arabia. Still inside Herod&rsquo;s kingdom for a few days, but never through his capital. They could obey the dream without a detour.']
+};
+var tok = 0;
+function show(m) {
+var my = ++tok, a = R[m];
+route.setAttribute('d', pathOf(a));
+var L = route.getTotalLength();
+route.setAttribute('stroke-dasharray', L.toFixed(1)); route.setAttribute('stroke-dashoffset', L.toFixed(1));
+altP.setAttribute('opacity', m === 'persia' ? 0.9 : 0);
+var hit = m === 'herod';
+ring.setAttribute('stroke', hit ? '#F5B83D' : '#94A1AF'); ring.setAttribute('r', hit ? 20 : 16);
+var I = INFO[m]; tag.textContent = I[0]; tag.className = I[3] ? 'tag hot' : 'tag'; thru.textContent = I[1]; det.textContent = I[2]; desc.innerHTML = I[4];
+thru.className = I[1] === 'Yes' ? '' : 'hot'; det.className = I[2] === 'None' ? 'hot' : '';
+trav.setAttribute('opacity', 1);
+tween(still ? 1 : 1800, function (e) {
+if (tok !== my) return;
+route.setAttribute('stroke-dashoffset', (L * (1 - e)).toFixed(1));
+var p = route.getPointAtLength(L * e); trav.setAttribute('cx', p.x.toFixed(1)); trav.setAttribute('cy', p.y.toFixed(1));
+});
+}
+seg(document.getElementById('roadSeg'), show);
+desc.innerHTML = INFO.herod[4];
+onView(svg, function () { show('herod'); }, 0.3);
+})();
+
+/* MODULE 2: reach into Arabia */
+(function () {
+var svg = document.getElementById('eraSvg'); if (!svg) return;
+S('rect', { x: 0, y: 0, width: 640, height: 560, fill: '#17222E' }, svg);
+var W = '#0A1018';
+S('polygon', { points: '0,0 0,154 66,155 90,157 109,150 115,139 122,120 130,100 138,80 140,50 20,50 0,50', fill: W }, svg);
+S('polygon', { points: '119,189 117,208 113,220 130,240 152,262 178,298 202,350 238,400 270,450 280,490 288,526 284,532 260,510 240,490 210,468 190,420 166,386 140,340 124,300 100,256 90,236 72,182 78,194 92,216 105,225 109,218 115,200', fill: W }, svg);
+S('polygon', { points: '390,180 380,194 412,240 424,256 440,260 452,274 444,288 460,300 500,296 526,274 542,260 546,252 546,238 516,248 480,240 450,222 426,196 410,180', fill: W }, svg);
+S('polygon', { points: '546,252 566,264 640,276 640,560 288,560 288,526 320,524 400,490 464,468 502,440 540,422 574,400 590,370 616,330 592,308 548,284', fill: W }, svg);
+S('path', { d: 'M190 40 L220 70 L250 92 L290 120 L308 130 L340 160 L370 162 L390 180', fill: 'none', stroke: '#3B5673', 'stroke-width': 2 }, svg);
+T('MEDITERRANEAN', { x: 22, y: 110, 'class': 't-sea' }, svg);
+T('RED SEA', { x: 206, y: 420, 'class': 't-sea', transform: 'rotate(55 206 420)' }, svg);
+T('ARABIAN SEA', { x: 470, y: 520, 'class': 't-sea' }, svg);
+T('BEYOND', { x: 150, y: 96, 'class': 't-sea' }, svg);
+T('THE RIVER', { x: 150, y: 110, 'class': 't-sea' }, svg);
+T('EUPHRATES', { x: 256, y: 84, 'class': 't-sea', transform: 'rotate(35 256 84)' }, svg);
+var ROAD = [[496, 428], [356, 478], [326, 471], [315, 457], [302, 430], [250, 380], [224, 344], [212, 291], [178, 248], [152, 212], [129, 173], [118, 150]];
+var road = S('path', { d: pathOf(ROAD), fill: 'none', stroke: '#6F8193', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, svg);
+T('INCENSE ROAD', { x: 266, y: 376, 'class': 't-sub', transform: 'rotate(44 266 376)' }, svg);
+var countries = S('g', { opacity: 0 }, svg);
+[['SAUDI ARABIA', 330, 334], ['YEMEN', 392, 444], ['OMAN', 552, 372]].forEach(function (c) { T(c[0], { x: c[1], y: c[2], 'text-anchor': 'middle', 'class': 't-big', fill: '#3B5673' }, countries); });
+var lineG = S('g', {}, svg);
+var P = {
+jer: { x: 124, y: 146, n: 'Jerusalem', a: 'end', d: '<b>Jerusalem and Bethlehem.</b> Herod&rsquo;s capital, and six miles south, the town where the Magi worshiped. Geshem the Arab mocked Nehemiah&rsquo;s wall here and accused him of plotting rebellion against the Persian king (Nehemiah 2:19; 6:1-6).' },
+petra: { x: 129, y: 173, n: 'Petra', a: 'end', d: '<b>Petra.</b> The incense road linked Gaza to Petra and, beyond Petra, the caravan towns of Arabia.' },
+egypt: { x: 45, y: 183, n: 'Egypt', a: 'mid', d: '<b>Egypt.</b> An Arab king supplied water for the Persian army to cross the desert and conquer Egypt. Herodotus says the Arabs were counted as friends of the Persian king from then on.' },
+harran: { x: 201, y: 43, n: 'Harran', a: 'start', d: '<b>Harran.</b> Nabonidus&rsquo;s own stele here lists the Arabian caravan towns he took: Tayma, Dedan, Fadak, Khaybar, and as far south as Yathrib.' },
+tayma: { x: 191, y: 227, n: 'Tayma', a: 'start', d: '<b>Tayma.</b> The oasis where Nabonidus, king of Babylon, lived for about ten years, roughly 552 to 543 BC. The Prayer of Nabonidus (4Q242) remembers a Jewish exile here telling the king to give glory to the Most High God.' },
+dedan: { x: 178, y: 248, n: 'Dedan', a: 'end', d: '<b>Dedan, on the incense road.</b> An inscription dates itself to &ldquo;the days of Gashm son of Shahr&rdquo; and names the local governor with the same Persian-era title Nehemiah held in Jerusalem (Nehemiah 5:14). Gashm is very likely Geshem the Arab.' },
+khaybar: { x: 206, y: 266, n: 'Khaybar', a: 'start', d: '<b>Khaybar.</b> On the Harran stele&rsquo;s list. Home to Jewish tribes by the time of Muhammad.' },
+fadak: { x: 229, y: 252, n: 'Fadak', a: 'start', d: '<b>Fadak.</b> On the Harran stele&rsquo;s list. Home to Jewish tribes by the time of Muhammad.' },
+yathrib: { x: 212, y: 291, n: 'Yathrib (Medina)', a: 'start', d: '<b>Yathrib, the city later called Medina.</b> The southern edge of the towns Nabonidus took, and home to Jewish tribes by the time of Muhammad.' },
+babylon: { x: 308, y: 129, n: 'Babylon', a: 'start', d: '<b>Babylon.</b> Daniel was made &ldquo;chief prefect over all the wise men of Babylon&rdquo; (Daniel 2:48) and kept serving after the Persians took over (Daniel 6:28). Belshazzar governed here as a stand-in for his father Nabonidus.' },
+media: { x: 390, y: 84, n: 'Media', a: 'start', d: '<b>Media.</b> Herodotus describes the Magi as a priestly tribe of the Medes. That is the root of the older theory that the Magi were Persians or Kurds.' },
+persia: { x: 478, y: 181, n: 'Persia', a: 'start', d: '<b>Persia.</b> Herodotus records a yearly gift of a thousand talents of frankincense to the Persian king.' },
+main: { x: 315, y: 457, n: 'Ma’in', a: 'end', d: '<b>Ma&rsquo;in, in Yemen.</b> Its traders thanked their gods for bringing them safely through Egypt during a war between Egypt and &ldquo;Madhay,&rdquo; the Medes. They traded in Egypt, Assyria, and &ldquo;Beyond the River,&rdquo; the Persian province name Ezra uses (Ezra 4:10-11).' },
+sheba: { x: 326, y: 471, n: 'Sheba', a: 'start', d: '<b>Sheba.</b> Isaiah said &ldquo;gold and frankincense&rdquo; would come from Sheba (Isaiah 60:6). Those are two of the Magi&rsquo;s gifts.' },
+dhofar: { x: 496, y: 428, n: 'Dhofar', a: 'mid', d: '<b>Dhofar.</b> The mountains of southern Oman along the Yemen border, historically the world&rsquo;s largest frankincense-producing region. Home to the Jibbali (Shahari) and the Mahra, both Frontier People Groups.' }
+};
+Object.keys(P).forEach(function (k) {
+var p = P[k], g = S('g', {}, svg);
+S('circle', { cx: p.x, cy: p.y, r: 14, fill: 'transparent' }, g);
+p.c = S('circle', { cx: p.x, cy: p.y, r: 5, fill: '#0A1018', stroke: '#94A1AF', 'stroke-width': 1.6 }, g);
+var tx = p.a === 'end' ? p.x - 10 : (p.a === 'mid' ? p.x : p.x + 10), ty = p.a === 'mid' ? p.y - 12 : p.y + 4;
+if (k === 'dhofar') ty = p.y - 14;
+if (k === 'egypt') ty = p.y + 20;
+p.t = T(p.n.toUpperCase(), { x: tx, y: ty, 'text-anchor': p.a === 'mid' ? 'middle' : p.a, 'class': 't-sub' }, g);
+pressable(g, p.n, function () { pick(k); });
+});
+var picked = null, pd = document.getElementById('placeDesc');
+function pick(k) {
+if (picked) { P[picked].c.setAttribute('r', P[picked].on ? 7 : 5); P[picked].c.setAttribute('stroke', P[picked].on ? '#F5B83D' : '#94A1AF'); }
+picked = k; var p = P[k];
+p.c.setAttribute('r', 9); p.c.setAttribute('stroke', '#EEE9DD');
+pd.innerHTML = p.d;
+}
+var ERA = {
+bab: { on: ['babylon', 'harran', 'tayma', 'dedan', 'fadak', 'khaybar', 'yathrib'], lines: [[[308, 129], [250, 150], [191, 227]], [[191, 227], [178, 248]], [[191, 227], [206, 266]], [[191, 227], [229, 252]], [[191, 227], [212, 291]]], d: '<b>During Daniel&rsquo;s lifetime, the king of Babylon lived among the Arabs.</b> Nabonidus spent about ten years at Tayma. Belshazzar ruled Babylon as his stand-in, which is why Daniel could be offered only the third place in the kingdom (Daniel 5:16, 29).', cap: 'Schematic map. The stele lists Tayma, Dedan, Fadak, Khaybar, and Yathrib.' },
+per: { on: ['persia', 'media', 'dedan', 'egypt', 'main', 'jer'], lines: [[[478, 181], [300, 230], [45, 183]], [[178, 248], [150, 190], [124, 146]], [[315, 457], [140, 320], [45, 183]]], d: '<b>When Persia took over, ties grew stronger.</b> An Arab king watered the Persian army&rsquo;s desert crossing to Egypt. A governor with a Persian-era title sat at Dedan, and the Bible names an Arab of the incense road in the politics of Persian Judea.', cap: 'Schematic map. One limit, stated plainly in the essay: Persia did not conquer Yemen in this period, and the southern kingdoms stayed independent.' },
+now: { on: ['sheba', 'main', 'dhofar', 'jer'], lines: [], d: '<b>The road home ends in the lands Isaiah named.</b> Today they are Saudi Arabia, Yemen, and Oman, home to some of the least-reached peoples on earth.', cap: 'Schematic map. Modern country names shown for orientation only.' }
+};
+var eraD = document.getElementById('eraDesc'), eraC = document.getElementById('eraCap'), tok = 0;
+function era(m) {
+var E = ERA[m], my = ++tok;
+Object.keys(P).forEach(function (k) { var p = P[k]; p.on = E.on.indexOf(k) > -1; p.c.setAttribute('fill', p.on ? '#F5B83D' : '#0A1018'); p.c.setAttribute('stroke', p.on ? '#F5B83D' : '#94A1AF'); p.c.setAttribute('r', p.on ? 7 : 5); p.t.setAttribute('class', p.on ? 't-lab hot' : 't-sub'); });
+picked = null;
+while (lineG.firstChild) lineG.removeChild(lineG.firstChild);
+E.lines.forEach(function (l, i) {
+var d = l.length === 3 ? 'M' + l[0][0] + ' ' + l[0][1] + ' Q' + l[1][0] + ' ' + l[1][1] + ' ' + l[2][0] + ' ' + l[2][1] : 'M' + l[0][0] + ' ' + l[0][1] + ' L' + l[1][0] + ' ' + l[1][1];
+var p = S('path', { d: d, fill: 'none', stroke: '#F5B83D', 'stroke-width': i === 0 || m === 'per' ? 2.2 : 1.4 }, lineG), L = p.getTotalLength();
+p.setAttribute('stroke-dasharray', L.toFixed(1)); p.setAttribute('stroke-dashoffset', L.toFixed(1));
+setTimeout(function () { tween(still ? 1 : 900, function (e) { if (tok !== my) return; p.setAttribute('stroke-dashoffset', (L * (1 - e)).toFixed(1)); }, function () { if (tok === my) p.setAttribute('stroke-dasharray', '5 5'); }); }, i * 160);
+});
+road.setAttribute('stroke', m === 'now' ? '#F5B83D' : '#6F8193'); road.setAttribute('stroke-width', m === 'now' ? 2.6 : 2);
+countries.setAttribute('opacity', m === 'now' ? 1 : 0);
+eraD.innerHTML = E.d; eraC.textContent = E.cap;
+pd.textContent = 'Tap a place on the map.';
+}
+seg(document.getElementById('eraSeg'), era);
+eraD.innerHTML = ERA.bab.d;
+onView(svg, function () { era('bab'); }, 0.3);
+})();
+
+/* MODULE 3: chain of evidence */
+(function () {
+var svg = document.getElementById('chainSvg'); if (!svg) return;
+var C = [
+{ t: 'Daniel over the wise men of Babylon', k: 'Scripture', doc: true, d: '<b>Daniel 2:48; 6:28; 9:25.</b> Daniel was made chief prefect over all the wise men of Babylon, kept serving after the Persians took over, and wrote about a coming &ldquo;anointed one.&rdquo;' },
+{ t: 'A king of Babylon living in Arabia', k: 'Scripture + stele', doc: true, d: '<b>Daniel 5:16, 29; the Harran stele.</b> Belshazzar governed Babylon for his father Nabonidus, who spent about ten years at Tayma and took the caravan towns as far south as Yathrib.' },
+{ t: 'A Persian governor on the caravan road', k: 'Inscription', doc: true, d: '<b>Dedan inscription; Nehemiah 2:19; 5:14; 6:1-6.</b> The Arabs of the incense road were inside the politics of Persian Judea, and the Bible names one of them: Geshem the Arab.' },
+{ t: 'A Jewish wise man at an Arabian oasis', k: 'Dead Sea Scroll', doc: true, d: '<b>Prayer of Nabonidus, 4Q242.</b> Copied in the century before Jesus. A Jewish exile and diviner at Tayma tells the king to give glory to the Most High God. The Aramaic word is the one Daniel uses for a class of wise men he oversaw (Daniel 2:27; 5:11). It may preserve legend, and it still shows what Jews in Jesus&rsquo; century remembered.' },
+{ t: 'Jewish communities at the oases', k: 'Historians’ theory', doc: false, d: '<b>A theory.</b> Tayma, Khaybar, Fadak, and Yathrib were home to Jewish tribes by Muhammad&rsquo;s time. Some historians suggest those communities began with Judean exiles who served in Nabonidus&rsquo;s army. That would be a plausible carrier for Daniel&rsquo;s teaching into Arabia.' },
+{ t: 'Arabian sages keep the hope', k: 'Inference', doc: false, d: '<b>An inference, stated as one.</b> Sages who watched the stars and did business in that world had every opportunity to hear of a coming anointed one and pass the hope to their students. The essay says plainly: &ldquo;I cannot prove it happened.&rdquo;' },
+{ t: 'Wise men from the east, at Bethlehem', k: 'Scripture', doc: true, d: '<b>Matthew 2:1-12.</b> They come looking for a king of the Jews, bring gold and frankincense (Isaiah 60:6), and go home by another way. Justin Martyr, in the second century, said they came from Arabia.' }
+];
+var X = 56, Y0 = 34, DY = 66, links = [], nodes = [];
+for (var i = 0; i < C.length - 1; i++) links.push(S('line', { x1: X, y1: Y0 + i * DY + 12, x2: X, y2: Y0 + (i + 1) * DY - 12, stroke: '#2F4358', 'stroke-width': 3 }, svg));
+var gapT = T('GAP', { x: X + 16, y: Y0 + 4.5 * DY + 4, 'class': 't-lab hot', opacity: 0 }, svg);
+var seen = {}, cur = -1, mode = 'all';
+var desc = document.getElementById('chainDesc'), fill = document.getElementById('chainFill'), lab = document.getElementById('chainLab');
+C.forEach(function (c, i) {
+var y = Y0 + i * DY, g = S('g', { opacity: 0 }, svg), inner = S('g', {}, g);
+inner.style.transition = 'opacity .35s ease';
+S('rect', { x: 20, y: y - 26, width: 600, height: 52, fill: 'transparent' }, inner);
+var dot = S('circle', { cx: X, cy: y, r: 10, fill: '#0A1018', stroke: c.doc ? '#EEE9DD' : '#94A1AF', 'stroke-width': 2, 'stroke-dasharray': c.doc ? '0' : '3 3' }, inner);
+T(String(i + 1), { x: X, y: y + 4, 'text-anchor': 'middle', 'class': 't-sub', fill: '#EEE9DD' }, inner);
+var tt = T(c.t, { x: X + 26, y: y - 2, 'class': 't-lab' }, inner);
+T(c.k.toUpperCase(), { x: X + 26, y: y + 16, 'class': 't-sub', fill: c.doc ? '#94A1AF' : '#F5B83D' }, inner);
+pressable(g, (i + 1) + '. ' + c.t + ', ' + c.k, function () { open(i); });
+nodes.push({ g: g, inner: inner, dot: dot, tt: tt });
+});
+function paint() {
+nodes.forEach(function (n, i) {
+var dim = mode === 'doc' && !C[i].doc;
+n.inner.style.opacity = dim ? 0.22 : 1;
+n.dot.setAttribute('fill', i === cur ? '#F5B83D' : (seen[i] ? '#2F4358' : '#0A1018'));
+n.tt.setAttribute('class', i === cur ? 't-lab hot' : 't-lab');
+});
+links.forEach(function (l, i) { var broken = mode === 'doc' && (!C[i].doc || !C[i + 1].doc); l.setAttribute('stroke', broken ? '#22303F' : (seen[i] && seen[i + 1] ? '#F5B83D' : '#2F4358')); l.setAttribute('stroke-dasharray', broken ? '2 8' : '0'); });
+gapT.setAttribute('opacity', mode === 'doc' ? 1 : 0);
+var n = Object.keys(seen).length; fill.style.width = (n / C.length * 100) + '%';
+lab.textContent = n + ' of ' + C.length + ' links read' + (n === C.length ? '. Five documented links, two honest guesses.' : '');
+}
+function open(i) { cur = i; seen[i] = true; desc.innerHTML = C[i].d; paint(); }
+seg(document.getElementById('chainSeg'), function (v) {
+mode = v; paint();
+desc.innerHTML = v === 'doc' ? '<b>Five links are documented: Scripture, a stele, an inscription, and a Dead Sea Scroll.</b> Links 5 and 6 are a historians&rsquo; theory and an inference. Without them the chain has a gap, and the essay says so plainly. What the documented links show is a road south from Daniel&rsquo;s world into Arabia.' : (cur > -1 ? C[cur].d : 'Tap any link to read it.');
+});
+desc.textContent = 'Tap any link to read it.';
+paint();
+onView(svg, function () { nodes.forEach(function (n, i) { setTimeout(function () { tween(still ? 1 : 600, function (e) { n.g.setAttribute('opacity', e.toFixed(2)); n.g.setAttribute('transform', 'translate(' + (-24 * (1 - e)).toFixed(1) + ',0)'); }); }, i * 120); }); }, 0.3);
+})();
+
+/* MODULE 4: from the east */
+(function () {
+var svg = document.getElementById('eastSvg'); if (!svg) return;
+var LX = 150, MX = 310, RX = 470;
+T('ISAIAH 60:6-7', { x: LX, y: 24, 'text-anchor': 'end', 'class': 't-axis', fill: '#F5B83D' }, svg);
+T('ABRAHAM’S SONS', { x: MX, y: 24, 'text-anchor': 'middle', 'class': 't-axis' }, svg);
+T('THE EAST', { x: RX, y: 24, 'class': 't-axis' }, svg);
+var L = [
+{ n: 'Midian', r: 'Isaiah 60:6', y: 76, m: 0, east: false, d: '<b>Midian</b> (Isaiah 60:6) was a son of Abraham by Keturah (Genesis 25:2). Abraham sent Keturah&rsquo;s sons &ldquo;eastward to the east country&rdquo; (Genesis 25:6).' },
+{ n: 'Ephah', r: 'Isaiah 60:6', y: 140, m: 0, east: false, d: '<b>Ephah</b> (Isaiah 60:6) was a son of Midian (Genesis 25:4), a grandson of Abraham through Keturah.' },
+{ n: 'Sheba', r: 'Isaiah 60:6', y: 204, m: 0, east: false, d: '<b>Sheba</b> (Isaiah 60:6), the source of &ldquo;gold and frankincense,&rdquo; descends from Abraham through Keturah&rsquo;s son Jokshan (Genesis 25:3).' },
+{ n: 'Kedar', r: 'Isaiah 60:7', y: 268, m: 1, east: true, d: '<b>Kedar</b> (Isaiah 60:7) was a son of Ishmael, listed in the same chapter (Genesis 25:13). Jeremiah calls Kedar &ldquo;the people of the east&rdquo; (Jeremiah 49:28).' },
+{ n: 'Nebaioth', r: 'Isaiah 60:7', y: 332, m: 1, east: false, d: '<b>Nebaioth</b> (Isaiah 60:7) was Ishmael&rsquo;s firstborn, listed with Kedar in Genesis 25:13.' }
+];
+var M = [{ n: 'Keturah’s sons', r: 'Genesis 25:1-4', y: 140 }, { n: 'Ishmael’s sons', r: 'Genesis 25:13', y: 300 }];
+var E = [{ n: '“Eastward to the', n2: 'east country”', r: 'Genesis 25:6', y: 140 }, { n: '“The people', n2: 'of the east”', r: 'Jeremiah 49:28', y: 268 }];
+function curve(x1, y1, x2, y2) { var mx = (x1 + x2) / 2; return 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2; }
+var arcG = S('g', {}, svg), arcs = [];
+L.forEach(function (l, i) { arcs.push({ p: S('path', { d: curve(LX + 12, l.y, MX - 70, M[l.m].y), fill: 'none', stroke: '#2F4358', 'stroke-width': 1.6 }, arcG), who: [i] }); });
+arcs.push({ p: S('path', { d: curve(MX + 70, M[0].y, RX - 12, E[0].y), fill: 'none', stroke: '#2F4358', 'stroke-width': 1.6 }, arcG), who: [0, 1, 2] });
+arcs.push({ p: S('path', { d: 'M' + (LX + 12) + ' ' + L[3].y + ' C ' + 260 + ' ' + 236 + ' ' + 420 + ' ' + 236 + ' ' + (RX - 12) + ' ' + E[1].y, fill: 'none', stroke: '#2F4358', 'stroke-width': 1.6 }, arcG), who: [3] });
+var mN = M.map(function (m) { var g = S('g', {}, svg); var r = S('rect', { x: MX - 70, y: m.y - 24, width: 140, height: 48, fill: '#0A1018', stroke: '#2F4358', 'stroke-width': 1.5 }, g); T(m.n, { x: MX, y: m.y - 2, 'text-anchor': 'middle', 'class': 't-lab' }, g); T(m.r, { x: MX, y: m.y + 15, 'text-anchor': 'middle', 'class': 't-sub' }, g); return r; });
+var eN = E.map(function (e) { var c = S('circle', { cx: RX, cy: e.y, r: 8, fill: '#0A1018', stroke: '#94A1AF', 'stroke-width': 1.6 }, svg); var t1 = T(e.n, { x: RX + 16, y: e.y - 6, 'class': 't-lab' }, svg); var t2 = T(e.n2, { x: RX + 16, y: e.y + 10, 'class': 't-lab' }, svg); T(e.r, { x: RX + 16, y: e.y + 27, 'class': 't-sub' }, svg); return { c: c, t: [t1, t2] }; });
+var active = {}, lit = {}, desc = document.getElementById('eastDesc'), fill = document.getElementById('eastFill'), lab = document.getElementById('eastLab');
+var lN = L.map(function (l, i) {
+var g = S('g', {}, svg);
+S('rect', { x: 10, y: l.y - 26, width: LX + 6, height: 52, fill: 'transparent' }, g);
+var c = S('circle', { cx: LX, cy: l.y, r: 9, fill: '#0A1018', stroke: '#F5B83D', 'stroke-width': 2 }, g);
+T(l.n, { x: LX - 18, y: l.y - 1, 'text-anchor': 'end', 'class': 't-lab' }, g);
+T(l.r, { x: LX - 18, y: l.y + 16, 'text-anchor': 'end', 'class': 't-sub' }, g);
+pressable(g, l.n + ', ' + l.r, function () { trace(i, true); });
+g.addEventListener('mouseenter', function () { trace(i, false); });
+return { c: c };
+});
+function paint() {
+arcs.forEach(function (a) { var on = a.who.some(function (w) { return active[w]; }); a.p.setAttribute('stroke', on ? '#F5B83D' : '#2F4358'); a.p.setAttribute('stroke-width', on ? 2.6 : 1.6); a.p.setAttribute('stroke-dasharray', on ? '7 7' : '0'); });
+lN.forEach(function (n, i) { n.c.setAttribute('fill', active[i] ? '#F5B83D' : '#0A1018'); });
+mN.forEach(function (r, j) { var on = L.some(function (l, i) { return active[i] && l.m === j; }); r.setAttribute('stroke', on ? '#F5B83D' : '#2F4358'); });
+var e0 = active[0] || active[1] || active[2], e1 = active[3];
+[e0, e1].forEach(function (on, j) { eN[j].c.setAttribute('fill', on ? '#F5B83D' : '#0A1018'); eN[j].c.setAttribute('stroke', on ? '#F5B83D' : '#94A1AF'); eN[j].t.forEach(function (t) { t.setAttribute('class', on ? 't-lab hot' : 't-lab'); }); });
+var k = Object.keys(lit).length; fill.style.width = (k / L.length * 100) + '%';
+lab.textContent = k + ' of ' + L.length + ' names traced' + (k === L.length ? '. Every name is Abraham’s, and the east was theirs.' : '');
+}
+function trace(i, keep) { if (!keep && active[i]) return; active = {}; active[i] = true; lit[i] = true; desc.innerHTML = L[i].d; paint(); run(); }
+document.getElementById('eastAll').addEventListener('click', function () { L.forEach(function (l, i) { active[i] = true; lit[i] = true; }); desc.innerHTML = '<b>Every name in Isaiah 60:6-7 descends from Abraham</b>, through Keturah or through Ishmael. Abraham sent Keturah&rsquo;s sons &ldquo;eastward to the east country,&rdquo; and Jeremiah calls Kedar &ldquo;the people of the east.&rdquo; For a Jewish reader, the east included the Arabian caravan peoples.'; paint(); run(); });
+document.getElementById('eastClear').addEventListener('click', function () { active = {}; desc.textContent = 'Start with any name on the left.'; paint(); });
+var off = 0, running = false;
+function run() { if (running || still) return; running = true; (function step() { if (!Object.keys(active).length) { running = false; return; } off = (off - 0.6) % 14; arcs.forEach(function (a) { if (a.who.some(function (w) { return active[w]; })) a.p.setAttribute('stroke-dashoffset', off.toFixed(1)); }); requestAnimationFrame(step); })(); }
+paint();
+onView(svg, function () { trace(2, true); }, 0.4);
+})();
+
+/* MODULE 5: years waiting */
+(function () {
+var svg = document.getElementById('waitSvg'); if (!svg) return;
+var X0 = 40, X1 = 600, A = 1902, B = 2026;
+function X(y) { return X0 + (y - A) / (B - A) * (X1 - X0); }
+T('NEW TESTAMENT IN MEHRI', { x: X0, y: 30, 'class': 't-axis' }, svg);
+S('rect', { x: X0, y: 38, width: X1 - X0, height: 26, fill: 'none', stroke: '#6F8193', 'stroke-dasharray': '4 5' }, svg);
+T('NOT YET', { x: (X0 + X1) / 2, y: 56, 'text-anchor': 'middle', 'class': 't-sub' }, svg);
+T('PORTIONS OF SCRIPTURE IN MEHRI', { x: X0, y: 92, 'class': 't-axis', fill: '#F5B83D' }, svg);
+S('rect', { x: X0, y: 100, width: X1 - X0, height: 26, fill: 'rgba(238,233,221,.035)' }, svg);
+var bar = S('rect', { x: X0, y: 100, width: 0, height: 26, fill: '#F5B83D' }, svg);
+var yrs = T('', { x: X0 + 8, y: 119, 'class': 't-lab', fill: '#0A1018' }, svg);
+[1902, 1925, 1950, 1975, 2000, 2026].forEach(function (t) { S('line', { x1: X(t), y1: 132, x2: X(t), y2: 140, stroke: '#94A1AF' }, svg); T(String(t), { x: X(t), y: 158, 'text-anchor': t === 1902 ? 'start' : (t === 2026 ? 'end' : 'middle'), 'class': 't-axis' }, svg); });
+var rg = document.getElementById('waitRange'), yl = document.getElementById('waitYear'), desc = document.getElementById('waitDesc');
+function upd() {
+var y = parseInt(rg.value, 10), n = y - A;
+bar.setAttribute('width', Math.max(0, X(y) - X0).toFixed(1)); yl.textContent = y;
+yrs.textContent = n >= 6 ? n + ' YEARS' : ''; yrs.setAttribute('x', Math.max(X0 + 8, X(y) - 8).toFixed(1)); yrs.setAttribute('text-anchor', X(y) - X0 > 90 ? 'end' : 'start');
+if (n === 0) desc.innerHTML = '<b>1902.</b> The Mehri language receives its first portions of Scripture.';
+else if (y < B) desc.innerHTML = '<b>' + y + ': ' + n + (n === 1 ? ' year' : ' years') + '</b> with portions of Scripture in Mehri, and no New Testament. Keep dragging.';
+else desc.innerHTML = '<b>2026: 124 years</b> with portions of Scripture in Mehri, and still no New Testament. The frankincense still grows in Dhofar. The people who harvest it are still waiting to hear.';
+}
+rg.addEventListener('input', upd);
+upd();
+onView(svg, function () { if (rg.value !== '1902') return; var from = A; tween(still ? 1 : 2200, function (e) { rg.value = Math.round(from + (B - from) * e); upd(); }); }, 0.5);
+})();
+
+/* MODULE 6: accordion */
+(function () {
+var audit = document.getElementById('audit'); if (!audit) return;
+var cards = [].slice.call(audit.querySelectorAll('.qcard')), seen = {};
+var fill = document.getElementById('auditFill'), lab = document.getElementById('auditLab');
+cards.forEach(function (card, i) {
+var head = card.querySelector('.head');
+head.addEventListener('click', function () {
+var open = card.classList.toggle('open'); head.setAttribute('aria-expanded', open ? 'true' : 'false');
+if (open) { card.classList.add('reviewed'); seen[i] = true; }
+var n = Object.keys(seen).length; fill.style.width = (n / cards.length * 100) + '%';
+lab.textContent = n + ' of ' + cards.length + ' opened' + (n === cards.length ? '. Now take them to your team.' : '');
+});
+});
+})();
+</script>
+</body>
+</html>
